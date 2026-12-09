@@ -8,42 +8,7 @@
 
 All diagrams: [diagrams/](diagrams/README.md). Text version below.
 
-```mermaid
-flowchart LR
-  subgraph Sources["Evidence sources (live or captured)"]
-    SMI[nvidia-smi -L / -q / topo -m / nvlink -s]
-    SYS[lscpu / numactl / lspci -vv / lsblk]
-    RDMA[ibstat / ibv_devinfo / rdma link / ethtool -S / perfquery]
-    NCCLT[nccl-tests + NCCL_DEBUG=INFO]
-    DCGM[DCGM exporter scrapes]
-    WL[training / inference / storage workloads]
-    NSYS[Nsight Systems]
-  end
-  subgraph Core["gpu_performance_lab"]
-    EXE[execution.py: allowlist, read-only, timeouts]
-    INV[inventory/*: parsers + normalize]
-    BEN[benchmarks/*]
-    TEL[telemetry/*]
-    COR[diagnostics/correlator: EvidenceBundle]
-    RUL[diagnostics/rules: 17 deterministic rules]
-    RCA[diagnostics/root_cause: rank + correlate]
-    QG[qualification/quality_gates: tier-enforced gates]
-    REP[reporting: HTML / MD / JSON / CSV]
-    DB[(SQLite evidence store)]
-  end
-  subgraph Run["Execution backends"]
-    LOC[local]
-    K8S[Kubernetes: GPU + Network Operator]
-    SLURM[Slurm: GRES]
-  end
-  CLI[gpulab CLI] --> Core
-  API[FastAPI] --> Core
-  DASH[React dashboard] --> API
-  Sources --> EXE --> INV & BEN & TEL
-  INV & BEN & TEL --> COR --> RUL --> RCA --> QG --> REP
-  BEN --> DB
-  Run -.runs.-> WL & NCCLT
-```
+![gpu_performance_lab: nvidia-smi, host, RDMA, NCCL and DCGM evidence through the read-only execution layer into inventory, benchmarks and telemetry, then correlator, rules, root cause, tier-enforced quality gates and reports.](diagrams/sketch-architecture.svg)
 
 ## Design decisions
 
