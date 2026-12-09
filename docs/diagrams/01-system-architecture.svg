@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000" font-family="'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" role="img" aria-label="GPU Cluster Performance Lab: system architecture">
+<title>GPU Cluster Performance Lab: system architecture</title>
+<rect x="0" y="0" width="1400" height="1000" rx="14" fill="#fffdf8"/>
+<path d="M39.0,89.1 Q699.9,86.7 1360.7,89.7 M38.7,89.0 Q699.6,86.6 1360.5,89.1 M1359.2,87.7 Q1359.5,156.0 1360.3,224.3 M1359.8,89.3 Q1360.1,156.7 1359.0,224.1 M1360.2,220.7 Q699.5,219.6 38.8,220.2 M1360.3,220.1 Q699.4,221.3 38.6,219.0 M39.6,222.9 Q40.7,155.4 39.9,87.8 M40.4,222.2 Q41.5,155.3 40.2,88.3" fill="none" stroke="#1c6dd0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" opacity="0.9"/>
+<text x="54.0" y="110.0" font-size="18" text-anchor="start" dominant-baseline="central" fill="#1c6dd0" font-weight="600">Interfaces</text>
+<polygon points="70.9,124.2 351.9,123.5 349.7,206.0 68.6,205.0" fill="#d6e6fb"/>
+<path d="M70.4,125.2 Q212.0,126.0 353.5,124.6 M70.1,125.2 Q211.3,128.1 352.6,125.7 M349.0,123.5 Q349.0,166.1 350.3,208.7 M349.5,122.9 Q350.0,164.7 350.4,206.6 M349.7,205.6 Q209.2,205.7 68.7,204.4 M351.5,204.1 Q210.5,202.3 69.4,205.1 M69.5,208.1 Q70.6,165.2 69.7,122.4 M69.2,207.6 Q69.3,164.3 69.4,121.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="210.0" y="144.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">gpulab CLI</text>
+<text x="210.0" y="170.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">discover · benchmark · diagnose</text>
+<text x="210.0" y="187.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">qualify · report · render</text>
+<polygon points="390.4,124.1 668.0,124.7 669.5,205.3 391.8,205.8" fill="#d6e6fb"/>
+<path d="M388.3,124.0 Q530.8,127.1 673.3,125.6 M388.6,124.8 Q530.4,125.3 672.2,124.1 M669.4,124.0 Q670.5,164.1 669.6,204.3 M669.2,123.9 Q668.7,164.0 669.7,204.2 M671.9,204.7 Q530.5,202.3 389.1,204.2 M673.5,204.9 Q531.5,206.9 389.4,204.1 M390.7,205.6 Q389.9,165.3 389.0,124.9 M389.2,206.5 Q390.0,165.2 389.0,124.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="530.0" y="144.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">FastAPI service</text>
+<text x="530.0" y="170.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">read-only GET endpoints</text>
+<text x="530.0" y="187.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">bearer token for runs</text>
+<polygon points="711.5,125.8 989.0,124.5 988.7,206.1 710.1,206.1" fill="#d6e6fb"/>
+<path d="M709.4,126.1 Q850.5,127.8 991.7,125.7 M709.2,124.4 Q850.1,121.7 990.9,124.7 M989.5,125.3 Q989.4,165.7 991.0,206.0 M991.1,125.9 Q990.9,165.7 989.7,205.5 M991.1,205.9 Q850.5,204.5 709.9,205.0 M991.4,204.1 Q850.5,203.3 709.5,205.9 M709.3,208.6 Q710.4,166.2 709.6,123.7 M709.8,207.8 Q709.7,165.7 711.0,123.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="850.0" y="144.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">React dashboard</text>
+<text x="850.0" y="170.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">scenarios · charts</text>
+<text x="850.0" y="187.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">findings · gates</text>
+<polygon points="1028.5,123.6 1311.6,126.2 1308.6,206.3 1031.9,205.6" fill="#d6e6fb"/>
+<path d="M1027.8,123.9 Q1170.5,124.8 1313.2,125.3 M1029.6,124.9 Q1171.3,123.6 1313.0,125.7 M1309.4,124.2 Q1310.2,165.1 1309.5,206.0 M1310.9,123.7 Q1309.6,165.0 1309.9,206.4 M1311.7,205.1 Q1169.0,204.9 1026.4,203.9 M1311.0,203.9 Q1169.0,204.3 1027.0,204.3 M1029.6,207.9 Q1029.1,165.7 1030.1,123.4 M1030.1,207.3 Q1029.8,165.4 1029.5,123.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1170.0" y="144.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">GitHub Actions</text>
+<text x="1170.0" y="170.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">CI · security scans</text>
+<text x="1170.0" y="187.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">manual GPU runner</text>
+<path d="M703.1,165.3 Q690.3,165.1 677.5,164.9 M703.0,165.0 Q690.1,165.0 677.3,164.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M688.7,159.7 Q682.9,162.5 677.2,165.3 M688.5,159.4 Q683.0,162.4 677.4,165.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M688.4,170.6 Q682.5,167.7 676.6,164.8 M688.9,170.9 Q683.1,167.8 677.3,164.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="690.0" y="149.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">/api</text>
+<path d="M38.2,261.0 Q699.1,260.4 1360.0,261.0 M37.3,261.1 Q699.3,259.8 1361.3,259.3 M1359.3,257.5 Q1359.6,468.9 1360.5,680.3 M1359.9,256.9 Q1359.7,469.3 1359.6,681.6 M1360.9,681.0 Q698.0,683.0 35.2,679.5 M1360.9,679.5 Q698.1,677.2 35.2,679.8 M39.2,684.2 Q37.2,471.8 40.2,259.4 M39.0,683.7 Q42.1,470.9 39.8,258.0" fill="none" stroke="#1e1e1e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" opacity="0.9"/>
+<text x="54.0" y="280.0" font-size="18" text-anchor="start" dominant-baseline="central" fill="#1e1e1e" font-weight="600">gpu_performance_lab (core library)</text>
+<polygon points="70.5,301.2 328.3,301.4 328.3,411.5 69.8,409.4" fill="#fdf0c4"/>
+<path d="M67.3,299.2 Q200.5,297.0 333.8,299.4 M67.0,299.0 Q200.0,298.1 333.1,299.6 M330.0,296.3 Q330.5,353.2 329.7,410.1 M328.9,297.5 Q329.6,354.0 330.1,410.5 M334.4,409.9 Q202.0,410.9 69.6,410.7 M333.8,410.4 Q202.2,408.0 70.6,409.7 M69.8,412.5 Q68.2,354.6 69.0,296.6 M70.5,412.3 Q70.8,354.4 69.3,296.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="200.0" y="326.1" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">execution.py</text>
+<text x="200.0" y="351.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">argv allowlist · no shell</text>
+<text x="200.0" y="368.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">timeouts · read-only</text>
+<text x="200.0" y="386.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">mutation = double opt-in</text>
+<polygon points="71.5,440.7 329.1,439.0 329.2,529.8 68.6,529.8" fill="#d6e6fb"/>
+<path d="M70.0,440.1 Q201.6,439.4 333.3,441.0 M68.6,438.9 Q201.1,439.4 333.6,439.9 M328.9,438.7 Q330.0,485.2 329.1,531.8 M328.9,438.8 Q329.1,485.5 329.4,532.2 M333.5,530.8 Q200.3,527.3 67.1,529.6 M332.2,530.5 Q200.0,527.7 67.7,529.0 M70.5,534.3 Q69.9,485.9 69.2,437.5 M70.7,534.2 Q71.6,486.0 70.7,437.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="200.0" y="464.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">schedulers/</text>
+<text x="200.0" y="490.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">local · Kubernetes · Slurm</text>
+<text x="200.0" y="507.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">render + preflight</text>
+<polygon points="70.7,560.8 328.9,558.1 328.5,649.4 68.4,651.3" fill="#ececec"/>
+<path d="M68.0,560.4 Q200.3,561.4 332.5,558.9 M68.3,560.0 Q200.5,557.6 332.6,560.4 M329.1,556.5 Q329.2,603.4 330.5,650.4 M331.0,557.0 Q330.0,604.0 329.7,651.0 M333.4,649.1 Q200.1,647.8 66.8,649.5 M332.6,650.1 Q199.5,651.0 66.5,649.0 M70.4,652.2 Q70.1,604.7 70.0,557.2 M69.2,653.6 Q70.2,605.9 69.3,558.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="200.0" y="584.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">SQLite evidence store</text>
+<text x="200.0" y="610.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">results · provenance</text>
+<text x="200.0" y="627.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">command records</text>
+<polygon points="368.1,299.8 671.3,301.9 669.8,389.1 368.8,391.8" fill="#d6e6fb"/>
+<path d="M368.4,300.1 Q520.8,301.5 673.3,299.2 M369.2,300.9 Q521.0,302.5 672.8,299.4 M668.9,298.0 Q670.2,343.9 669.9,389.7 M669.7,297.7 Q669.6,343.3 670.7,389.0 M674.3,390.5 Q522.3,390.8 370.4,389.5 M673.1,391.1 Q521.4,390.8 369.7,389.7 M369.1,391.8 Q368.8,346.3 369.5,300.8 M369.5,391.1 Q370.4,345.3 369.3,299.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="520.0" y="324.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">inventory/</text>
+<text x="520.0" y="350.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">nvidia-smi · topo -m · lspci</text>
+<text x="520.0" y="367.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">NUMA · ibstat · lsblk parsers</text>
+<polygon points="701.5,301.2 1000.5,301.7 1001.8,390.2 700.9,388.2" fill="#d6e6fb"/>
+<path d="M697.6,300.3 Q849.5,302.2 1001.3,299.0 M696.3,299.9 Q848.9,301.2 1001.5,299.6 M1000.3,295.7 Q1001.0,343.2 1000.1,390.8 M999.3,295.5 Q1000.7,343.2 1000.9,391.0 M1003.5,389.2 Q849.4,390.1 695.3,389.1 M1002.7,389.4 Q849.1,387.5 695.5,390.2 M699.8,393.1 Q698.8,345.5 699.7,298.0 M699.5,394.0 Q699.6,346.2 699.2,298.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="850.0" y="324.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">benchmarks/</text>
+<text x="850.0" y="350.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">NCCL · RDMA perftest · training</text>
+<text x="850.0" y="367.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">inference · storage</text>
+<polygon points="1031.5,298.9 1329.1,299.0 1329.6,389.8 1031.8,391.4" fill="#d6e6fb"/>
+<path d="M1025.5,300.5 Q1178.2,300.7 1331.0,299.9 M1025.4,299.8 Q1178.2,302.4 1331.0,300.7 M1329.1,295.4 Q1328.6,343.4 1330.0,391.4 M1330.5,296.4 Q1330.4,343.7 1330.6,390.9 M1329.6,390.9 Q1178.4,392.5 1027.2,389.6 M1329.6,390.3 Q1178.5,392.3 1027.3,389.1 M1029.8,391.5 Q1029.5,344.0 1030.2,296.6 M1029.9,393.1 Q1030.1,345.8 1030.3,298.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1180.0" y="324.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">telemetry/</text>
+<text x="1180.0" y="350.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">DCGM · Prometheus</text>
+<text x="1180.0" y="367.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">Nsight · fabric counters</text>
+<polygon points="368.9,429.0 1331.8,430.8 1329.2,488.1 370.0,490.7" fill="#e9e0fa"/>
+<path d="M368.7,430.9 Q849.6,429.0 1330.4,429.0 M368.1,430.4 Q849.3,432.0 1330.4,430.7 M1331.0,427.6 Q1331.3,458.9 1330.7,490.2 M1330.6,427.5 Q1331.3,459.2 1331.0,490.8 M1331.3,491.0 Q849.4,492.1 367.6,489.8 M1331.9,489.2 Q849.6,489.8 367.3,489.0 M370.5,494.7 Q370.2,460.4 370.9,426.1 M371.0,494.1 Q369.8,460.5 369.0,426.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="850.0" y="460.0" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">diagnostics/correlator: EvidenceBundle (parsed evidence + evidence tier)</text>
+<polygon points="369.5,539.3 588.7,538.0 589.1,649.4 371.8,648.5" fill="#fde0cf"/>
+<path d="M365.8,540.7 Q478.7,537.8 591.5,539.9 M366.1,539.7 Q478.9,538.8 591.8,539.3 M589.8,537.1 Q591.5,593.1 590.6,649.1 M589.0,537.3 Q588.2,594.0 589.5,650.7 M592.4,650.3 Q480.4,651.3 368.4,650.5 M590.9,648.9 Q480.2,649.2 369.5,650.9 M369.4,653.7 Q369.9,597.3 371.0,540.9 M369.5,653.6 Q368.9,597.2 370.0,540.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="480.0" y="566.1" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">rules.py</text>
+<text x="480.0" y="591.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">17 deterministic rules</text>
+<text x="480.0" y="608.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">confidence =</text>
+<text x="480.0" y="626.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">corroborating signals</text>
+<polygon points="621.2,541.0 841.3,541.1 840.4,649.3 619.3,649.4" fill="#fde0cf"/>
+<path d="M616.2,540.6 Q728.0,537.3 839.8,539.0 M617.0,539.6 Q729.2,542.8 841.4,540.8 M839.1,538.9 Q840.5,594.6 840.5,650.2 M839.8,539.2 Q839.2,595.0 840.4,650.9 M843.4,649.5 Q731.5,648.4 619.7,649.7 M842.0,649.4 Q730.5,647.3 619.0,649.2 M619.8,653.4 Q620.7,595.8 620.0,538.1 M620.3,653.4 Q620.6,596.0 619.1,538.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="730.0" y="566.1" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">root_cause.py</text>
+<text x="730.0" y="591.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">rank findings</text>
+<text x="730.0" y="608.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">symptom → cause</text>
+<text x="730.0" y="626.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">LLM text optional</text>
+<polygon points="871.4,541.7 1088.2,539.2 1088.5,648.8 871.9,650.3" fill="#d5f0da"/>
+<path d="M867.1,539.9 Q979.0,542.7 1091.0,540.6 M865.4,540.2 Q978.6,539.1 1091.8,539.4 M1089.5,539.7 Q1091.2,594.9 1090.3,650.2 M1089.6,539.8 Q1090.3,595.1 1089.3,650.4 M1092.2,649.1 Q979.9,648.9 867.6,650.1 M1092.3,649.3 Q980.3,650.7 868.2,649.8 M869.6,651.4 Q870.6,593.7 869.7,536.0 M871.1,650.9 Q869.4,593.8 869.3,536.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="980.0" y="566.1" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">qualification/</text>
+<text x="980.0" y="591.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">10 gates · tier check</text>
+<text x="980.0" y="608.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">QUALIFIED / NOT /</text>
+<text x="980.0" y="626.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">INCOMPLETE</text>
+<polygon points="1118.0,541.6 1329.7,541.3 1329.6,651.5 1119.8,648.7" fill="#d5f0da"/>
+<path d="M1120.3,540.9 Q1225.8,539.9 1331.3,540.3 M1120.0,539.2 Q1225.8,541.8 1331.7,540.0 M1330.7,540.6 Q1328.8,595.9 1329.3,651.1 M1331.0,539.5 Q1330.3,596.2 1329.0,652.9 M1334.3,649.3 Q1226.2,649.8 1118.1,649.4 M1334.4,650.7 Q1225.6,650.6 1116.8,649.4 M1119.2,651.5 Q1118.6,595.4 1120.5,539.3 M1120.1,652.6 Q1118.5,595.9 1119.0,539.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1225.0" y="574.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">reporting/</text>
+<text x="1225.0" y="600.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">HTML · Markdown</text>
+<text x="1225.0" y="617.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">JSON · CSV</text>
+<path d="M337.1,350.8 Q350.1,350.2 363.2,349.7 M337.1,350.6 Q350.2,350.2 363.2,349.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M351.1,356.0 Q357.0,352.9 363.0,349.7 M351.7,355.9 Q357.2,352.8 362.7,349.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M350.8,344.6 Q356.7,347.2 362.6,349.9 M350.7,344.7 Q356.7,347.5 362.6,350.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M520.0,396.4 Q519.8,409.6 520.0,422.8 M519.5,397.5 Q520.0,410.4 520.7,423.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M514.1,411.7 Q517.0,417.6 520.0,423.4 M514.1,411.5 Q517.2,417.1 520.4,422.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M525.9,411.0 Q523.1,416.9 520.3,422.8 M525.3,411.3 Q522.9,417.0 520.4,422.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M850.0,396.8 Q849.8,409.7 849.4,422.6 M850.6,397.2 Q850.4,409.9 850.5,422.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M844.0,411.3 Q847.0,417.1 850.1,422.9 M844.4,411.4 Q847.3,417.0 850.3,422.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M855.8,411.2 Q853.0,417.0 850.3,422.8 M855.7,411.2 Q853.0,417.1 850.2,422.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1180.3,396.4 Q1180.3,409.5 1180.4,422.7 M1180.6,397.1 Q1180.6,409.9 1180.2,422.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1173.9,411.0 Q1177.0,417.0 1180.1,422.9 M1174.7,411.0 Q1177.3,417.0 1179.8,423.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1185.2,411.2 Q1182.5,417.0 1179.7,422.9 M1185.7,411.4 Q1182.7,417.2 1179.7,423.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M479.5,497.6 Q479.8,515.1 479.7,532.5 M480.2,497.5 Q480.4,515.2 480.4,532.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M473.9,521.4 Q477.0,527.2 480.1,532.9 M474.3,521.7 Q477.2,527.3 480.2,532.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M485.3,521.3 Q482.6,527.1 479.9,532.8 M485.9,520.9 Q483.0,527.1 480.0,533.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M596.6,595.1 Q604.8,595.2 613.0,595.2 M596.6,594.7 Q604.7,594.7 612.7,594.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M601.5,600.8 Q607.1,598.1 612.6,595.3 M601.3,600.9 Q607.1,597.8 613.0,594.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M601.1,588.9 Q606.9,592.1 612.9,595.2 M601.6,589.5 Q607.2,592.3 612.8,595.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M847.4,595.0 Q855.0,595.2 862.7,595.2 M846.6,595.5 Q854.5,595.0 862.4,594.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M851.5,601.0 Q857.4,598.0 863.2,594.8 M851.1,600.4 Q857.3,597.8 863.4,595.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M851.4,589.8 Q857.2,592.6 863.0,595.3 M851.6,589.3 Q857.4,592.2 863.2,595.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1096.6,595.2 Q1104.5,595.3 1112.4,595.5 M1096.4,594.5 Q1105.0,594.6 1113.6,594.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1100.9,600.3 Q1107.0,597.7 1113.2,595.1 M1101.5,600.3 Q1107.3,597.6 1113.1,594.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1101.6,589.7 Q1107.1,592.6 1112.6,595.3 M1101.7,589.0 Q1107.2,591.8 1112.7,594.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M200.5,417.4 Q200.3,425.4 200.2,433.4 M199.7,416.5 Q199.7,424.9 199.5,433.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M194.2,421.2 Q196.9,427.0 199.6,432.8 M194.5,421.2 Q197.2,427.3 199.8,433.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M206.0,421.4 Q202.8,427.2 199.6,432.9 M205.9,421.2 Q203.1,427.1 200.2,433.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M200.5,536.5 Q200.6,544.5 200.4,552.6 M199.6,537.3 Q200.1,544.8 200.6,552.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M194.3,541.6 Q197.0,547.3 199.7,553.0 M194.6,541.1 Q197.5,546.9 200.4,552.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M205.8,541.3 Q202.8,547.2 199.7,553.1 M205.9,541.5 Q203.1,547.3 200.3,553.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M199.9,211.9 Q200.0,232.2 200.5,252.5 M199.4,211.6 Q199.5,232.6 199.7,253.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M194.2,241.6 Q197.0,247.3 199.8,253.0 M194.6,241.5 Q197.4,247.2 200.1,252.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M205.4,241.6 Q202.8,247.4 200.1,253.2 M205.6,241.5 Q202.8,247.1 200.1,252.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M530.5,211.7 Q529.9,232.2 529.6,252.7 M530.5,211.5 Q530.1,232.1 529.5,252.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M524.4,241.0 Q527.1,246.9 529.8,252.7 M524.5,240.9 Q527.5,246.8 530.4,252.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M536.1,241.6 Q533.2,247.3 530.2,252.9 M535.8,240.9 Q532.8,247.0 529.7,252.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1169.9,212.4 Q1170.0,232.7 1170.3,253.0 M1170.0,211.5 Q1169.9,232.2 1170.1,252.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1164.7,241.2 Q1167.4,247.2 1170.1,253.2 M1164.1,241.5 Q1167.2,247.4 1170.3,253.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1176.0,241.5 Q1173.1,247.2 1170.1,253.0 M1175.8,240.9 Q1172.8,247.1 1169.9,253.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M37.3,719.9 Q359.3,720.9 681.3,719.8 M38.4,719.3 Q359.9,719.3 681.3,720.6 M679.0,718.1 Q676.5,846.3 679.3,974.5 M680.0,717.2 Q678.8,845.6 680.2,974.0 M682.8,970.0 Q360.0,972.3 37.2,971.0 M682.5,969.8 Q360.2,966.6 38.0,969.2 M39.5,971.2 Q38.7,845.4 38.9,719.6 M40.4,971.1 Q41.4,845.1 39.5,719.2" fill="none" stroke="#868e96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" opacity="0.9"/>
+<text x="54.0" y="740.0" font-size="18" text-anchor="start" dominant-baseline="central" fill="#868e96" font-weight="600">Evidence sources (live or captured)</text>
+<polygon points="61.8,760.1 198.9,761.2 199.6,838.8 58.5,841.1" fill="#ffffff"/>
+<path d="M56.7,760.1 Q129.3,760.1 201.9,761.0 M57.1,760.7 Q130.1,759.6 203.2,759.9 M200.7,757.5 Q201.0,798.7 200.8,840.0 M199.5,757.6 Q198.9,798.5 199.3,839.4 M200.7,840.0 Q129.8,839.6 58.9,840.3 M200.8,840.9 Q130.3,838.9 59.8,839.0 M59.2,844.4 Q58.7,800.1 60.3,755.8 M61.0,844.0 Q59.5,800.0 59.5,756.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="130.0" y="790.7" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">nvidia-smi</text>
+<text x="130.0" y="809.3" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">topo -m</text>
+<polygon points="213.9,761.1 354.4,758.6 356.6,841.2 213.7,841.6" fill="#ffffff"/>
+<path d="M212.9,760.9 Q285.8,759.7 358.8,760.7 M213.0,760.1 Q285.8,761.3 358.7,759.9 M354.4,757.0 Q354.8,798.5 355.0,840.1 M354.2,757.8 Q353.9,799.5 355.0,841.1 M355.0,840.1 Q283.5,840.9 212.0,840.7 M354.8,841.0 Q282.8,840.2 210.7,840.3 M215.4,841.1 Q215.0,799.8 214.6,758.6 M215.0,841.0 Q214.7,799.5 214.0,758.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="285.0" y="790.7" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">lspci · lscpu</text>
+<text x="285.0" y="809.3" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">numactl</text>
+<polygon points="369.4,761.4 509.5,759.9 510.1,841.1 368.8,839.7" fill="#ffffff"/>
+<path d="M369.0,759.5 Q441.0,759.7 512.9,759.8 M367.8,760.0 Q440.5,761.2 513.3,760.3 M509.6,758.9 Q510.8,800.4 510.3,841.9 M510.5,759.5 Q510.7,799.9 510.1,840.3 M511.0,840.2 Q440.3,839.1 369.6,840.6 M510.3,840.3 Q439.9,840.0 369.5,840.4 M370.4,842.6 Q369.8,800.5 370.6,758.3 M369.0,843.3 Q369.7,801.4 370.9,759.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="440.0" y="790.7" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">ibstat · ethtool</text>
+<text x="440.0" y="809.3" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">perftest</text>
+<polygon points="526.3,761.1 665.2,759.0 664.2,839.7 524.3,839.7" fill="#ffffff"/>
+<path d="M521.5,760.1 Q594.6,760.7 667.7,759.2 M522.6,760.9 Q595.6,759.5 668.6,758.9 M666.1,757.6 Q665.1,800.2 664.8,842.9 M664.4,756.9 Q663.8,799.8 663.9,842.7 M664.6,840.8 Q592.4,839.1 520.3,838.9 M664.9,840.5 Q592.7,838.8 520.4,839.0 M525.5,841.9 Q525.3,799.5 525.3,757.0 M526.0,842.3 Q525.0,799.7 526.0,757.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="595.0" y="790.7" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">nccl-tests</text>
+<text x="595.0" y="809.3" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">NCCL_DEBUG</text>
+<polygon points="58.1,860.6 201.3,858.3 199.2,940.9 58.7,941.4" fill="#ffffff"/>
+<path d="M57.8,860.2 Q128.9,859.1 200.1,860.4 M58.7,859.7 Q129.6,859.7 200.6,860.3 M201.0,859.1 Q201.5,900.9 200.1,942.7 M201.0,858.9 Q200.7,900.8 200.7,942.8 M204.1,939.6 Q130.3,940.7 56.5,940.9 M204.3,940.2 Q130.9,941.2 57.5,940.7 M59.8,940.2 Q59.4,900.0 60.7,859.8 M60.7,940.7 Q60.3,899.9 60.8,859.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="130.0" y="890.7" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">DCGM</text>
+<text x="130.0" y="909.3" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">exporter</text>
+<polygon points="216.4,861.2 355.7,861.7 354.4,938.3 215.2,941.2" fill="#ffffff"/>
+<path d="M215.1,859.4 Q286.7,859.8 358.2,860.4 M213.6,859.5 Q286.1,859.9 358.6,860.6 M355.6,859.1 Q354.6,901.6 355.2,944.1 M355.0,859.6 Q355.7,901.1 355.2,942.5 M355.4,940.1 Q283.7,941.3 212.0,940.0 M354.7,941.1 Q283.3,939.7 211.9,939.1 M215.2,942.8 Q214.2,900.6 215.0,858.3 M216.1,944.0 Q215.0,901.7 215.0,859.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="285.0" y="890.7" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">Nsight</text>
+<text x="285.0" y="909.3" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">Systems</text>
+<polygon points="371.1,859.7 511.8,861.1 511.3,941.9 369.0,938.2" fill="#ffffff"/>
+<path d="M368.3,859.0 Q439.6,859.8 510.8,860.8 M370.2,860.9 Q440.0,860.2 509.8,860.2 M509.5,859.7 Q509.5,902.3 510.3,944.8 M509.8,859.4 Q508.5,902.1 509.3,944.9 M510.3,939.7 Q440.5,939.1 370.7,940.9 M509.9,940.6 Q440.1,938.8 370.3,940.3 M370.6,941.2 Q370.7,900.1 370.4,859.0 M370.6,939.4 Q369.4,899.1 369.6,858.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="440.0" y="890.7" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">fio · gdsio</text>
+<text x="440.0" y="909.3" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">checkpoints</text>
+<polygon points="524.9,858.7 664.0,858.6 665.7,938.1 525.9,938.8" fill="#ffffff"/>
+<path d="M524.2,861.0 Q596.9,859.7 669.5,860.9 M524.7,859.1 Q597.2,860.4 669.7,860.8 M665.7,858.1 Q666.1,899.4 665.3,940.6 M664.0,858.7 Q663.8,899.6 665.1,940.6 M665.3,939.5 Q594.7,940.7 524.1,939.6 M666.0,939.6 Q595.1,937.7 524.2,939.2 M525.4,939.6 Q524.7,897.8 525.0,855.9 M524.3,939.9 Q526.1,898.7 526.1,857.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="595.0" y="890.7" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">DDP · FSDP</text>
+<text x="595.0" y="909.3" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">vLLM · Triton</text>
+<path d="M720.5,719.0 Q871.1,722.2 1021.7,719.5 M718.5,720.7 Q869.7,717.0 1020.8,719.2 M1019.3,716.5 Q1019.7,844.0 1020.9,971.5 M1019.2,716.0 Q1021.7,844.3 1020.6,972.6 M1020.6,970.0 Q869.9,969.0 719.2,969.4 M1020.8,970.7 Q870.3,972.6 719.8,969.3 M720.5,972.0 Q722.6,845.0 720.7,718.0 M720.8,972.9 Q719.7,846.1 718.9,719.3" fill="none" stroke="#868e96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" opacity="0.9"/>
+<text x="734.0" y="740.0" font-size="18" text-anchor="start" dominant-baseline="central" fill="#868e96" font-weight="600">Execution backends</text>
+<polygon points="741.5,754.1 998.7,756.3 999.5,811.7 739.5,813.4" fill="#ffffff"/>
+<path d="M739.9,755.0 Q870.6,757.2 1001.2,755.5 M740.8,754.6 Q871.7,756.2 1002.5,754.7 M1001.0,754.7 Q1000.5,785.7 1000.0,816.6 M998.9,755.8 Q999.8,785.8 999.4,815.8 M1000.0,812.1 Q868.6,815.1 737.2,812.3 M1001.2,813.2 Q869.0,815.7 736.8,813.4 M739.0,815.6 Q739.2,783.9 740.0,752.1 M739.2,816.3 Q739.7,784.3 739.2,752.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="870.0" y="784.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">local host</text>
+<polygon points="738.6,825.3 1001.0,823.7 1001.3,884.8 739.6,882.7" fill="#ffffff"/>
+<path d="M736.4,826.0 Q869.6,823.8 1002.7,824.6 M736.3,824.9 Q869.7,827.7 1003.2,825.7 M999.0,821.8 Q1000.4,854.6 1001.0,887.3 M999.8,822.0 Q1000.4,854.2 999.7,886.5 M1000.7,882.2 Q869.8,880.3 739.0,883.6 M1002.0,883.7 Q870.4,886.6 738.8,883.8 M740.4,885.1 Q740.4,855.0 740.1,824.9 M739.5,885.6 Q739.3,855.3 739.9,824.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="870.0" y="843.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">Kubernetes</text>
+<text x="870.0" y="866.6" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">GPU + Network Operator</text>
+<polygon points="739.2,895.6 998.5,895.4 1001.8,953.1 739.1,952.9" fill="#ffffff"/>
+<path d="M737.0,894.2 Q868.6,893.2 1000.1,894.8 M737.3,894.1 Q869.0,895.6 1000.7,895.7 M999.3,893.2 Q999.5,924.4 999.9,955.7 M999.9,892.3 Q999.7,923.6 999.4,955.0 M1000.5,952.7 Q869.5,952.2 738.5,952.4 M1001.5,952.5 Q870.1,950.9 738.7,952.6 M740.8,953.5 Q739.8,924.0 739.0,894.5 M740.5,952.8 Q740.3,924.3 739.4,895.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="870.0" y="913.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">Slurm</text>
+<text x="870.0" y="936.6" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">GRES · srun --mpi=pmix</text>
+<path d="M1059.1,720.4 Q1210.3,722.5 1361.6,720.8 M1059.4,720.5 Q1210.7,720.4 1361.9,720.6 M1360.9,716.0 Q1359.3,843.9 1360.8,971.7 M1360.2,716.9 Q1361.1,844.9 1361.0,973.0 M1363.4,969.7 Q1209.9,968.5 1056.4,969.9 M1362.7,969.8 Q1209.7,970.8 1056.6,969.7 M1060.0,973.0 Q1057.5,844.6 1059.3,716.2 M1060.2,973.3 Q1058.6,845.4 1059.1,717.5" fill="none" stroke="#2f9e44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" opacity="0.9"/>
+<text x="1074.0" y="740.0" font-size="18" text-anchor="start" dominant-baseline="central" fill="#2f9e44" font-weight="600">Outputs</text>
+<polygon points="1081.4,761.4 1341.8,758.8 1339.7,831.6 1078.0,828.2" fill="#ffffff"/>
+<path d="M1078.7,760.6 Q1210.4,761.0 1342.1,761.1 M1077.8,760.4 Q1209.8,760.6 1341.7,759.7 M1340.4,758.7 Q1339.9,796.1 1339.1,833.5 M1340.1,758.8 Q1340.5,796.8 1340.8,834.8 M1342.9,829.7 Q1210.2,832.2 1077.6,830.7 M1341.4,831.1 Q1209.8,832.9 1078.2,830.0 M1080.7,834.7 Q1080.2,795.9 1080.9,757.1 M1079.5,833.6 Q1079.2,795.1 1080.0,756.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1210.0" y="783.4" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">customer reports</text>
+<text x="1210.0" y="807.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">decision · findings · limits</text>
+<polygon points="1080.5,860.4 1339.4,862.0 1340.5,938.2 1079.6,941.2" fill="#ffffff"/>
+<path d="M1077.7,859.6 Q1210.6,860.9 1343.5,860.2 M1078.1,860.0 Q1210.5,860.6 1342.9,859.5 M1340.2,857.7 Q1339.1,900.5 1339.2,943.2 M1339.1,857.0 Q1338.5,900.5 1339.3,944.0 M1341.5,938.9 Q1209.4,938.0 1077.4,939.6 M1342.1,939.3 Q1209.2,936.8 1076.3,939.1 M1079.9,942.1 Q1079.6,900.8 1079.0,859.5 M1081.0,942.2 Q1079.7,900.1 1080.3,858.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1210.0" y="879.7" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">Prometheus · Grafana</text>
+<text x="1210.0" y="904.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">dashboards · alerts</text>
+<text x="1210.0" y="921.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">→ runbooks</text>
+<path d="M360.6,714.5 Q360.3,700.5 359.8,686.5 M359.7,714.1 Q360.4,700.1 360.6,686.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M365.4,697.6 Q362.8,691.7 360.2,685.8 M366.0,697.7 Q363.1,691.8 360.3,685.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M354.2,697.4 Q357.3,691.6 360.4,685.8 M354.0,697.7 Q356.9,691.8 359.9,685.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="455.0" y="700.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">read-only capture</text>
+<path d="M869.5,714.4 Q869.5,700.0 869.8,685.7 M869.7,713.7 Q869.5,699.9 869.4,686.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M875.4,697.9 Q872.5,691.8 869.6,685.8 M875.3,697.7 Q872.8,692.0 870.3,686.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M864.2,697.9 Q867.0,692.1 869.9,686.4 M864.7,697.7 Q867.2,691.8 869.8,686.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M864.5,702.1 Q867.5,708.1 870.4,714.1 M864.1,702.4 Q867.0,708.3 869.7,714.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M875.7,702.3 Q872.7,708.3 869.8,714.2 M875.8,702.4 Q872.9,708.2 869.8,713.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="940.0" y="700.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">launch jobs</text>
+<path d="M1219.9,657.5 Q1217.0,705.4 1212.9,753.2 M1220.4,656.8 Q1217.4,704.8 1213.2,752.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1208.2,740.7 Q1210.5,746.9 1212.8,753.2 M1208.3,741.3 Q1210.8,747.3 1213.4,753.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1219.3,741.6 Q1216.0,747.3 1212.7,753.2 M1219.5,741.7 Q1216.4,747.4 1213.3,753.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="36.0" y="36.0" font-size="26" text-anchor="start" dominant-baseline="central" fill="#1e1e1e" font-weight="700">GPU Cluster Performance Lab: system architecture</text>
+<text x="36.0" y="66.0" font-size="14.5" text-anchor="start" dominant-baseline="central" fill="#5f6368" font-weight="400">Interfaces drive one core library; evidence is captured read-only and every result carries its evidence tier.</text>
+</svg>

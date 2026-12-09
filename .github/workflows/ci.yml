@@ -34,7 +34,8 @@ jobs:
       - name: Fixtures are reproducible
         run: |
           gpulab fixtures generate > /dev/null
-          git diff --exit-code -- fixtures/incident-scenarios
+          python scripts/draw_diagrams.py > /dev/null
+          git diff --exit-code -- fixtures/incident-scenarios docs/diagrams
       - name: Tests (unit, integration, regression; hardware tests report NOT RUN)
         run: pytest -q --cov=gpu_performance_lab --cov-report=term --cov-report=xml --cov-fail-under=85 -o junit_family=xunit2 --junitxml=pytest.xml
       - name: Tier 1 demonstration

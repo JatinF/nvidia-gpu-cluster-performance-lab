@@ -1,5 +1,13 @@
 # Architecture
 
+![System architecture](diagrams/01-system-architecture.svg)
+
+![Diagnosis pipeline](diagrams/02-diagnosis-pipeline.svg)
+
+![Safety model](diagrams/08-safety-model.svg)
+
+All diagrams: [diagrams/](diagrams/README.md). Text version below.
+
 ```mermaid
 flowchart LR
   subgraph Sources["Evidence sources (live or captured)"]

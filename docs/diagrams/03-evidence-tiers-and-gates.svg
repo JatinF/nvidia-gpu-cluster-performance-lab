@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" font-family="'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" role="img" aria-label="Evidence tiers and qualification gates">
+<title>Evidence tiers and qualification gates</title>
+<rect x="0" y="0" width="1400" height="720" rx="14" fill="#fffdf8"/>
+<polygon points="59.3,588.6 390.6,588.3 390.1,664.5 58.2,665.0" fill="#ececec"/>
+<path d="M58.9,589.1 Q225.2,587.7 391.6,590.7 M59.2,590.3 Q226.0,589.6 392.7,590.2 M390.8,585.6 Q390.4,625.0 389.2,664.3 M390.7,585.4 Q390.7,625.4 390.2,665.5 M391.2,664.4 Q225.7,665.7 60.1,664.8 M392.4,664.9 Q225.8,664.1 59.3,665.6 M60.1,666.8 Q61.2,627.0 60.5,587.2 M59.2,665.8 Q59.8,626.4 60.6,586.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="225.0" y="615.9" font-size="16.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">1. synthetic_fixture</text>
+<text x="225.0" y="641.1" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">seeded tool-format fixtures</text>
+<polygon points="113.2,485.7 446.1,485.3 446.5,559.3 115.8,560.4" fill="#fdf0c4"/>
+<path d="M113.4,486.0 Q280.1,483.0 446.8,485.4 M113.1,485.3 Q280.5,484.2 447.9,485.7 M443.9,483.4 Q444.9,522.6 444.3,561.8 M445.6,482.6 Q444.3,522.5 444.4,562.4 M445.4,560.8 Q279.7,562.2 113.9,560.8 M445.1,559.7 Q279.6,562.4 114.0,561.0 M114.4,560.7 Q113.9,522.1 115.2,483.6 M114.8,560.4 Q115.3,522.7 115.1,485.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="280.0" y="510.9" font-size="16.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">2. cpu_measurement</text>
+<text x="280.0" y="536.1" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">CPU torch · Gloo DDP/FSDP</text>
+<polygon points="170.1,380.5 500.7,378.2 501.6,456.1 171.5,456.2" fill="#d5f0da"/>
+<path d="M167.6,380.3 Q334.1,377.9 500.6,379.0 M167.7,379.6 Q334.1,377.2 500.6,378.9 M499.0,380.4 Q500.1,418.0 500.3,455.7 M499.7,379.3 Q498.5,418.3 499.2,457.2 M501.0,454.1 Q334.3,452.3 167.7,454.5 M501.1,454.0 Q335.1,456.6 169.1,455.1 M170.1,458.2 Q170.0,419.3 170.8,380.3 M169.7,456.4 Q170.7,418.2 170.6,380.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="335.0" y="405.9" font-size="16.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">3. single_gpu</text>
+<text x="335.0" y="431.1" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">CUDA · DCGM · Nsight · vLLM</text>
+<polygon points="224.3,273.9 556.2,276.9 556.4,351.2 226.3,351.0" fill="#d5f0da"/>
+<path d="M223.8,274.0 Q389.9,272.8 556.0,274.5 M224.5,276.0 Q390.7,278.9 557.0,276.0 M554.4,270.6 Q554.1,310.7 554.3,350.8 M555.9,271.9 Q554.8,311.9 555.0,351.8 M556.2,350.6 Q389.6,352.2 222.9,350.0 M556.0,349.6 Q389.5,351.0 223.0,351.0 M225.5,350.9 Q225.6,310.7 224.2,270.4 M225.7,350.8 Q226.0,311.5 225.7,272.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="390.0" y="300.9" font-size="16.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">4. multi_gpu</text>
+<text x="390.0" y="326.1" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">intra-node NCCL · NVLink</text>
+<polygon points="279.4,170.2 608.5,168.1 611.9,245.6 280.1,246.7" fill="#d5f0da"/>
+<path d="M279.0,169.4 Q446.0,167.9 612.9,169.5 M278.5,169.5 Q445.9,171.8 613.3,169.2 M610.2,169.5 Q610.0,208.6 609.8,247.8 M610.1,168.6 Q610.1,207.7 608.9,246.7 M609.3,244.9 Q443.3,246.1 277.3,245.1 M610.1,245.1 Q443.7,244.3 277.4,244.1 M280.6,246.0 Q281.1,207.7 280.1,169.5 M279.9,246.2 Q280.3,207.6 280.0,168.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="445.0" y="195.9" font-size="16.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">5. multi_node_rdma</text>
+<text x="445.0" y="221.1" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">inter-node NCCL · IB/RoCE · GDR</text>
+<path d="M631.9,650.0 Q632.7,415.3 632.0,180.6 M632.5,650.6 Q633.7,415.3 631.7,180.1" fill="none" stroke="#868e96" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M638.0,191.4 Q634.8,185.7 631.7,179.9 M637.4,191.3 Q634.8,185.8 632.1,180.2" fill="none" stroke="#868e96" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M626.0,191.9 Q629.1,185.8 632.1,179.7 M626.8,191.5 Q629.6,185.7 632.4,179.9" fill="none" stroke="#868e96" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="632.0" y="131.4" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">stronger</text>
+<text x="632.0" y="148.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">evidence</text>
+<text x="60.0" y="680.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#5f6368" font-weight="400">hardware tiers satisfy weaker hardware tiers · synthetic ≠ CPU ≠ GPU</text>
+<polygon points="682.0,111.3 1038.6,109.7 1040.1,179.4 678.8,179.3" fill="#fdf0c4"/>
+<path d="M677.2,109.9 Q858.1,110.5 1039.0,109.6 M677.1,109.0 Q859.1,112.7 1041.1,110.6 M1039.0,110.2 Q1039.4,145.2 1039.5,180.2 M1040.9,110.3 Q1039.5,145.3 1039.5,180.3 M1041.4,179.0 Q859.5,182.0 677.6,179.8 M1043.2,180.3 Q860.6,177.6 677.9,179.1 M679.9,179.9 Q679.6,143.7 680.1,107.5 M679.2,180.3 Q678.7,143.0 679.4,105.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="860.0" y="134.8" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">evidence tier ≥ profile's</text>
+<text x="860.0" y="155.2" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">required tier?</text>
+<polygon points="1088.2,98.8 1359.2,99.2 1361.0,189.2 1090.0,188.7" fill="#ececec"/>
+<path d="M1088.1,98.9 Q1224.3,97.7 1360.6,100.1 M1088.6,101.0 Q1223.9,100.4 1359.2,100.7 M1359.8,98.0 Q1360.4,146.2 1360.4,194.4 M1360.7,98.5 Q1360.9,145.8 1360.3,193.1 M1359.3,190.5 Q1224.1,192.4 1088.9,189.3 M1361.0,190.8 Q1225.4,191.7 1089.9,189.5 M1089.2,191.1 Q1090.4,145.1 1089.5,99.2 M1090.1,190.6 Q1090.2,144.2 1091.0,97.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1225.0" y="124.7" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">SKIPPED</text>
+<text x="1225.0" y="150.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">logic result reported,</text>
+<text x="1225.0" y="167.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">never counted as PASS</text>
+<polygon points="678.0,229.5 1039.9,230.0 1038.8,290.0 678.0,289.1" fill="#fdf0c4"/>
+<path d="M678.6,228.9 Q859.9,229.7 1041.2,229.4 M679.7,230.6 Q860.8,232.8 1041.9,230.5 M1041.1,227.7 Q1041.5,259.6 1040.5,291.6 M1040.7,229.3 Q1040.0,260.6 1040.3,291.8 M1040.6,290.7 Q859.6,290.2 678.6,290.7 M1041.4,290.4 Q859.9,292.7 678.3,289.4 M679.1,291.3 Q679.8,260.1 680.1,228.8 M680.4,290.5 Q680.0,259.9 678.9,229.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="860.0" y="260.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">measurement present?</text>
+<polygon points="1090.0,225.1 1360.6,223.3 1360.9,294.0 1088.3,294.1" fill="#ececec"/>
+<path d="M1087.6,226.0 Q1224.2,225.3 1360.8,224.7 M1087.5,225.6 Q1224.3,222.9 1361.1,225.3 M1360.5,224.0 Q1361.1,259.5 1360.1,294.9 M1359.5,224.8 Q1360.3,260.6 1360.4,296.4 M1362.0,294.2 Q1225.5,291.4 1089.0,294.3 M1363.0,293.9 Q1225.5,292.0 1088.1,295.7 M1089.4,297.8 Q1088.7,260.9 1089.4,224.1 M1090.1,297.8 Q1089.6,261.2 1089.2,224.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1225.0" y="248.4" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">NOT RUN</text>
+<text x="1225.0" y="273.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">reason recorded</text>
+<polygon points="681.5,340.8 1038.9,341.6 1039.9,398.1 678.0,400.0" fill="#fdf0c4"/>
+<path d="M677.4,339.7 Q859.1,337.2 1040.8,340.7 M678.7,340.7 Q859.6,342.1 1040.4,340.9 M1039.7,336.2 Q1040.6,368.8 1041.1,401.4 M1039.8,335.9 Q1038.9,368.1 1039.0,400.3 M1040.6,399.5 Q858.4,400.2 676.3,399.3 M1042.1,400.8 Q859.5,398.1 676.9,400.3 M680.5,402.8 Q680.9,370.2 680.5,337.7 M680.3,403.3 Q679.1,371.0 679.0,338.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="860.0" y="370.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">within threshold?</text>
+<polygon points="679.9,454.4 839.2,456.0 841.9,514.0 680.6,514.2" fill="#d5f0da"/>
+<path d="M677.0,454.3 Q759.0,455.1 840.9,455.9 M677.2,455.9 Q759.9,454.0 842.7,454.9 M839.7,453.3 Q839.4,484.1 839.4,514.8 M840.9,454.8 Q840.3,485.0 839.8,515.2 M840.5,514.5 Q760.1,514.3 679.7,514.2 M841.8,515.8 Q759.9,516.1 678.0,514.5 M681.0,517.4 Q680.2,484.8 680.8,452.2 M680.5,517.5 Q679.4,485.4 679.9,453.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="760.0" y="485.0" font-size="18" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">PASS</text>
+<polygon points="879.6,456.7 1041.3,456.4 1041.9,514.0 878.4,513.6" fill="#fbd5d5"/>
+<path d="M878.9,455.5 Q961.0,455.4 1043.1,455.6 M878.0,454.0 Q960.7,455.9 1043.3,454.4 M1039.2,451.9 Q1040.3,484.3 1040.3,516.7 M1039.1,452.5 Q1040.0,484.2 1040.2,516.0 M1042.0,514.9 Q961.5,513.6 881.0,515.3 M1042.3,514.4 Q960.9,514.4 879.4,516.0 M880.0,516.6 Q880.2,485.5 879.8,454.4 M880.9,515.6 Q879.8,485.1 879.0,454.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="960.0" y="485.0" font-size="18" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">FAIL</text>
+<polygon points="1090.7,328.8 1361.2,331.0 1360.0,498.8 1091.9,499.2" fill="#e9e0fa"/>
+<path d="M1086.1,330.6 Q1223.3,330.8 1360.5,331.0 M1086.0,329.4 Q1223.4,332.6 1360.7,330.4 M1359.4,330.5 Q1361.1,415.5 1359.2,500.6 M1359.8,330.3 Q1358.2,416.2 1360.8,502.1 M1363.0,501.0 Q1226.1,499.0 1089.2,499.0 M1363.5,499.7 Q1225.9,502.5 1088.3,499.3 M1091.0,500.3 Q1090.4,414.1 1091.0,328.0 M1090.7,501.8 Q1090.2,414.7 1089.9,327.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1225.0" y="368.8" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">Decision</text>
+<text x="1225.0" y="394.3" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">any mandatory FAIL</text>
+<text x="1225.0" y="411.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">→ NOT QUALIFIED</text>
+<text x="1225.0" y="428.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">else any SKIPPED / NOT RUN</text>
+<text x="1225.0" y="446.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">→ INCOMPLETE</text>
+<text x="1225.0" y="463.4" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">else → QUALIFIED</text>
+<path d="M1046.8,145.6 Q1064.7,145.4 1082.6,144.8 M1046.4,144.9 Q1064.9,144.9 1083.4,145.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1070.9,150.3 Q1077.1,147.6 1083.4,144.8 M1071.6,150.5 Q1077.2,148.0 1082.8,145.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1071.1,139.5 Q1077.0,142.1 1082.8,144.8 M1071.5,139.7 Q1077.3,142.5 1083.1,145.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1065.0" y="131.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">no</text>
+<path d="M859.6,187.0 Q860.2,205.3 860.6,223.6 M859.7,186.9 Q860.0,205.2 860.0,223.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M854.6,211.5 Q857.4,217.4 860.3,223.2 M854.2,211.1 Q857.1,217.2 859.9,223.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M865.4,211.5 Q862.6,217.1 859.8,222.6 M865.7,211.1 Q863.0,217.2 860.4,223.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="882.0" y="205.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">yes</text>
+<path d="M1046.7,259.5 Q1064.6,259.8 1082.5,260.0 M1046.9,259.6 Q1064.9,260.0 1082.9,260.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1071.5,266.0 Q1077.3,262.9 1083.1,259.7 M1071.1,265.7 Q1077.0,262.9 1082.9,260.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1071.1,254.1 Q1076.9,257.2 1082.7,260.3 M1071.1,254.3 Q1077.3,257.1 1083.4,260.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1065.0" y="246.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">no</text>
+<path d="M860.4,297.2 Q860.5,314.8 860.6,332.5 M860.4,297.4 Q860.6,314.9 860.5,332.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M854.0,321.0 Q857.2,327.1 860.4,333.1 M854.2,321.6 Q857.1,327.2 860.0,332.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M866.0,320.9 Q863.1,327.0 860.1,333.1 M865.5,321.0 Q862.6,326.9 859.7,332.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="882.0" y="315.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">yes</text>
+<path d="M828.0,406.6 Q809.7,427.1 791.5,447.8 M827.4,406.8 Q809.6,427.5 791.8,448.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M795.2,435.1 Q793.6,441.6 792.1,448.0 M795.2,435.2 Q793.8,441.5 792.3,447.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M804.0,443.3 Q798.0,445.7 792.0,448.1 M804.0,443.2 Q798.3,445.6 792.6,447.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="792.0" y="423.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">yes</text>
+<path d="M892.5,406.6 Q909.9,427.5 927.2,448.5 M892.6,406.9 Q910.7,427.2 928.3,447.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M915.5,442.9 Q921.7,445.6 927.9,448.4 M916.0,442.8 Q921.9,445.2 927.8,447.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M924.4,435.8 Q925.9,441.9 927.5,448.0 M924.8,435.2 Q926.1,441.8 927.5,448.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="928.0" y="423.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">no</text>
+<text x="680.0" y="560.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#5f6368" font-weight="400">cpu-simulation profile → "QUALIFIED (SOFTWARE SIMULATION ONLY)"</text>
+<text x="680.0" y="590.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#5f6368" font-weight="400">h100 / h200 / blackwell profiles + synthetic data → INCOMPLETE</text>
+<text x="36.0" y="36.0" font-size="26" text-anchor="start" dominant-baseline="central" fill="#1e1e1e" font-weight="700">Evidence tiers and qualification gates</text>
+<text x="36.0" y="66.0" font-size="14.5" text-anchor="start" dominant-baseline="central" fill="#5f6368" font-weight="400">A skipped or not-run gate is never counted as passed. Synthetic evidence can never qualify hardware.</text>
+</svg>

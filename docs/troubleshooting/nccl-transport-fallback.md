@@ -1,5 +1,7 @@
 # NCCL transport fallback (GPU-NET-001, GPU-NET-006)
 
+![](../diagrams/04-gpu-nic-numa-topology.svg)
+
 **Symptom:** inter-node all_reduce busbw far below the expected value, and the NCCL INFO log shows `NET/Socket`,
 or shows `NET/IB` without `GDRDMA`.
 

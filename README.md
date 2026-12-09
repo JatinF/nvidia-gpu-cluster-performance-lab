@@ -24,6 +24,23 @@ synthetic number is labelled `synthetic_fixture`; CPU runs are labelled `cpu_mea
 Blackwell profiles are **unverified planning profiles**. Run against synthetic evidence, they return `INCOMPLETE`
 with every hardware gate `SKIPPED`, by design. See [VERIFICATION.md](VERIFICATION.md) for the exact record.
 
+## Architecture
+
+![System architecture](docs/diagrams/01-system-architecture.svg)
+
+<details>
+<summary>More diagrams: diagnosis pipeline, evidence tiers, topology, Kubernetes, Slurm, CI/CD, safety model</summary>
+
+![Diagnosis pipeline](docs/diagrams/02-diagnosis-pipeline.svg)
+![Evidence tiers and gates](docs/diagrams/03-evidence-tiers-and-gates.svg)
+![GPU / NIC / NUMA topology](docs/diagrams/04-gpu-nic-numa-topology.svg)
+![Kubernetes deployment](docs/diagrams/05-kubernetes-deployment.svg)
+![Slurm deployment](docs/diagrams/06-slurm-deployment.svg)
+![CI/CD pipeline](docs/diagrams/07-ci-cd-pipeline.svg)
+![Safety model](docs/diagrams/08-safety-model.svg)
+
+</details>
+
 ## Quickstart (no GPU needed)
 
 ```bash

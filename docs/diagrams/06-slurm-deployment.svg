@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" font-family="'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" role="img" aria-label="Slurm deployment">
+<title>Slurm deployment</title>
+<rect x="0" y="0" width="1400" height="700" rx="14" fill="#fffdf8"/>
+<polygon points="59.3,108.6 330.6,108.3 330.1,199.5 58.2,200.0" fill="#d6e6fb"/>
+<path d="M58.9,109.1 Q195.2,107.7 331.6,110.7 M59.2,110.3 Q196.0,109.6 332.7,110.2 M330.8,105.6 Q330.4,152.5 329.2,199.3 M330.7,105.4 Q330.7,152.9 330.2,200.5 M331.2,199.4 Q195.7,200.7 60.1,199.8 M332.4,199.9 Q195.8,199.1 59.3,200.6 M60.1,201.8 Q61.4,154.5 60.5,107.2 M59.2,200.8 Q59.8,153.9 60.6,106.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="195.0" y="134.7" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">gpulab render slurm</text>
+<text x="195.0" y="159.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">sbatch scripts · gres.conf</text>
+<text x="195.0" y="176.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">from a profile</text>
+<polygon points="58.2,270.7 331.1,270.3 331.5,359.3 60.8,360.4" fill="#ececec"/>
+<path d="M58.4,271.0 Q195.1,268.0 331.8,270.4 M58.1,270.3 Q195.5,269.2 332.9,270.7 M328.9,268.4 Q330.1,315.1 329.3,361.8 M330.6,267.6 Q329.2,315.0 329.4,362.4 M330.4,360.8 Q194.7,362.2 58.9,360.8 M330.1,359.7 Q194.6,362.4 59.0,361.0 M59.4,360.7 Q58.7,314.6 60.2,268.6 M59.8,360.4 Q60.4,315.2 60.1,270.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="195.0" y="294.7" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">login node</text>
+<text x="195.0" y="319.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">sbatch nccl-ab-rdma-vs-tcp</text>
+<text x="195.0" y="336.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">(operator approval)</text>
+<polygon points="400.1,270.5 660.7,268.2 661.6,361.1 401.5,361.2" fill="#fdf0c4"/>
+<path d="M397.6,270.3 Q529.1,267.9 660.6,269.0 M397.7,269.6 Q529.1,267.2 660.6,268.9 M659.0,270.4 Q660.1,315.5 660.3,360.7 M659.7,269.3 Q658.3,315.8 659.2,362.2 M661.0,359.1 Q529.3,357.3 397.7,359.5 M661.1,359.0 Q530.1,361.6 399.1,360.1 M400.1,363.2 Q399.9,316.8 400.8,270.3 M399.7,361.4 Q400.8,315.7 400.6,270.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="530.0" y="303.4" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">slurmctld</text>
+<text x="530.0" y="328.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">GRES gpu:8 · --exclusive</text>
+<polygon points="399.3,428.9 661.2,431.9 661.4,511.2 401.3,511.0" fill="#ececec"/>
+<path d="M398.8,429.0 Q529.9,427.8 661.0,429.5 M399.5,431.0 Q530.7,433.9 662.0,431.0 M659.4,425.6 Q659.1,468.2 659.3,510.8 M660.9,426.9 Q659.8,469.4 660.0,511.8 M661.2,510.6 Q529.6,512.2 397.9,510.0 M661.0,509.6 Q529.5,511.0 398.0,511.0 M400.5,510.9 Q400.7,468.2 399.2,425.4 M400.7,510.8 Q401.0,469.0 400.7,427.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="530.0" y="458.4" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">slurmdbd</text>
+<text x="530.0" y="483.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">sacct → GPU-hours</text>
+<path d="M717.8,88.9 Q1040.5,89.8 1363.2,90.3 M719.6,89.9 Q1041.3,88.6 1363.0,90.7 M1359.4,89.2 Q1361.7,310.1 1359.5,531.0 M1360.9,88.7 Q1358.0,310.0 1359.9,531.4 M1361.7,530.1 Q1039.0,529.9 716.4,528.9 M1361.0,528.9 Q1039.0,529.3 717.0,529.3 M719.6,532.9 Q717.5,310.7 720.1,88.4 M720.1,532.3 Q719.9,310.4 719.5,88.4" fill="none" stroke="#1e1e1e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" opacity="0.9"/>
+<text x="734.0" y="110.0" font-size="16" text-anchor="start" dominant-baseline="central" fill="#1e1e1e" font-weight="600">compute nodes  (srun --mpi=pmix)</text>
+<polygon points="750.2,136.0 1031.6,134.8 1030.5,275.0 750.0,275.8" fill="#d5f0da"/>
+<path d="M748.1,136.0 Q890.4,138.6 1032.6,135.8 M747.7,135.1 Q890.4,133.3 1033.1,135.7 M1029.1,133.9 Q1028.1,205.5 1029.1,277.1 M1030.9,133.8 Q1031.9,205.4 1030.5,277.1 M1032.9,276.0 Q889.4,272.5 745.9,275.0 M1034.3,274.3 Q890.1,275.6 746.0,275.0 M750.5,274.7 Q748.7,204.2 750.1,133.6 M749.6,276.1 Q751.5,204.4 750.0,132.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="890.0" y="176.1" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">node-01</text>
+<text x="890.0" y="201.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">slurmd · 8 GPU · 8 NIC</text>
+<text x="890.0" y="218.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">gres.conf AutoDetect=nvml</text>
+<text x="890.0" y="236.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">nccl-tests / torchrun</text>
+<polygon points="1051.2,136.9 1328.4,134.1 1328.2,276.1 1049.1,273.5" fill="#d5f0da"/>
+<path d="M1049.0,134.5 Q1190.9,135.6 1332.9,135.9 M1048.8,134.1 Q1190.7,134.3 1332.7,135.4 M1330.3,135.4 Q1331.2,207.5 1329.1,279.5 M1330.8,134.6 Q1328.7,206.7 1329.6,278.9 M1331.1,274.4 Q1189.9,277.0 1048.6,274.3 M1330.4,274.6 Q1189.7,276.3 1049.1,275.6 M1049.7,275.9 Q1050.4,204.6 1049.5,133.2 M1050.1,276.3 Q1048.7,205.8 1049.9,135.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1190.0" y="176.1" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">node-02</text>
+<text x="1190.0" y="201.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">slurmd · 8 GPU · 8 NIC</text>
+<text x="1190.0" y="218.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">gres.conf AutoDetect=nvml</text>
+<text x="1190.0" y="236.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">nccl-tests / torchrun</text>
+<polygon points="751.3,319.7 1330.0,321.3 1329.6,375.0 750.8,376.9" fill="#fde0cf"/>
+<path d="M749.1,320.3 Q1041.1,317.3 1333.1,319.7 M747.8,319.1 Q1040.8,317.2 1333.9,319.5 M1330.8,320.0 Q1330.5,348.9 1329.5,377.8 M1329.9,318.9 Q1329.2,348.4 1329.9,377.8 M1333.3,376.0 Q1040.4,378.3 747.4,374.7 M1333.6,374.9 Q1040.7,374.6 747.8,374.3 M749.1,374.8 Q748.8,346.3 749.0,317.9 M749.4,375.2 Q750.0,347.4 750.1,319.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1040.0" y="347.5" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">InfiniBand / RoCE fabric</text>
+<polygon points="750.9,421.5 1329.6,419.3 1331.9,498.6 750.9,500.6" fill="#ececec"/>
+<path d="M750.7,420.3 Q1042.3,418.3 1333.9,420.7 M749.9,420.0 Q1042.0,422.3 1334.1,420.7 M1330.4,418.1 Q1330.7,460.3 1329.4,502.5 M1329.7,416.8 Q1330.0,460.2 1330.7,503.7 M1332.5,498.9 Q1040.2,499.7 747.9,500.5 M1332.6,500.4 Q1039.5,501.9 746.3,500.5 M750.5,499.6 Q750.5,459.8 750.5,420.0 M749.7,500.3 Q750.3,459.9 750.4,419.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1040.0" y="448.4" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">shared filesystem</text>
+<text x="1040.0" y="473.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">nccl output · NCCL_DEBUG=INFO logs · metrics JSON</text>
+<polygon points="400.6,578.3 958.6,579.0 961.0,659.2 400.3,658.0" fill="#d5f0da"/>
+<path d="M400.1,580.4 Q680.8,580.1 961.5,579.5 M399.7,579.9 Q680.0,578.6 960.2,580.9 M958.9,576.0 Q959.9,620.4 960.7,664.8 M959.5,575.4 Q960.1,619.3 961.0,663.1 M961.6,659.2 Q680.1,657.3 398.6,660.0 M961.0,659.4 Q679.9,662.5 398.8,660.0 M399.9,659.6 Q399.2,618.6 399.2,577.7 M400.7,658.9 Q399.9,618.8 400.6,578.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="680.0" y="608.4" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">gpulab diagnose · qualify · report</text>
+<text x="680.0" y="633.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">root cause · gates · customer report</text>
+<path d="M195.6,207.3 Q195.6,235.0 195.5,262.7 M194.9,207.7 Q195.0,235.2 195.1,262.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M189.1,250.9 Q191.9,257.1 194.6,263.3 M189.7,251.1 Q192.3,257.0 194.8,263.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M200.5,251.7 Q197.9,257.5 195.3,263.3 M201.0,251.7 Q198.1,257.5 195.0,263.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M337.3,314.9 Q365.3,314.9 393.3,315.2 M336.4,315.6 Q364.5,315.1 392.5,315.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M381.1,320.9 Q387.3,317.8 393.4,314.8 M381.1,320.7 Q387.0,317.7 392.9,314.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M381.0,309.7 Q387.0,312.3 393.0,314.8 M381.7,309.3 Q387.2,312.0 392.7,314.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="365.0" y="301.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">sbatch</text>
+<path d="M666.8,314.5 Q690.2,314.6 713.7,314.7 M667.5,315.3 Q690.7,315.1 713.9,314.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M702.2,320.5 Q707.9,317.7 713.6,314.8 M702.0,320.7 Q708.0,318.0 714.1,315.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M702.1,309.1 Q708.0,312.1 713.9,315.0 M702.6,309.7 Q708.1,312.2 713.6,314.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="690.5" y="301.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">allocate</text>
+<path d="M530.5,367.0 Q530.4,394.7 530.1,422.3 M530.6,367.4 Q530.7,395.5 530.5,423.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M524.0,411.0 Q527.0,417.1 530.0,423.2 M524.5,411.4 Q527.4,417.2 530.2,423.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M535.2,411.5 Q532.5,417.4 529.8,423.4 M535.5,411.0 Q532.6,417.0 529.8,423.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M889.1,276.1 Q889.7,297.1 890.1,318.2 M889.4,277.2 Q889.2,297.4 888.9,317.6" fill="none" stroke="#e8590c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1191.0,277.3 Q1191.2,297.6 1190.8,317.9 M1189.4,278.0 Q1190.4,297.8 1190.5,317.6" fill="none" stroke="#e8590c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1040.0,377.2 Q1039.9,395.0 1039.9,412.7 M1040.6,376.6 Q1040.0,394.7 1039.4,412.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1034.5,401.0 Q1037.4,407.1 1040.3,413.2 M1034.1,401.7 Q1037.0,407.5 1039.8,413.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1045.4,401.5 Q1042.6,407.5 1039.8,413.4 M1045.4,401.1 Q1042.6,407.1 1039.9,413.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1068.0" y="395.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">logs</text>
+<path d="M933.8,506.9 Q859.9,541.0 785.4,573.6 M933.7,506.4 Q859.3,539.2 785.6,573.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M794.4,563.5 Q790.3,568.2 786.1,572.8 M794.5,563.3 Q789.9,568.2 785.3,573.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M798.6,573.3 Q792.0,572.9 785.5,572.6 M798.6,573.8 Q792.0,573.6 785.4,573.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M576.8,517.4 Q605.5,544.8 633.4,572.9 M577.0,516.8 Q605.4,544.6 633.6,572.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M621.1,568.3 Q627.0,570.8 632.9,573.3 M620.3,568.3 Q626.5,570.8 632.6,573.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M628.9,561.1 Q630.8,567.0 632.9,572.8 M628.8,560.5 Q631.0,566.7 633.2,572.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="557.0" y="545.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">GPU-hours</text>
+<text x="36.0" y="36.0" font-size="26" text-anchor="start" dominant-baseline="central" fill="#1e1e1e" font-weight="700">Slurm deployment</text>
+<text x="36.0" y="66.0" font-size="14.5" text-anchor="start" dominant-baseline="central" fill="#5f6368" font-weight="400">Benchmarks run --exclusive so neighbours do not skew results; submission requires explicit operator approval.</text>
+</svg>

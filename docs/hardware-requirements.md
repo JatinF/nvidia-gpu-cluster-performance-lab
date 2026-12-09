@@ -1,5 +1,7 @@
 # Hardware requirements and support matrix
 
+![](diagrams/03-evidence-tiers-and-gates.svg)
+
 | Tier | Minimum hardware | Software | Unlocks | Status |
 |---|---|---|---|---|
 | 1 | Any x86_64/arm64 host | Python 3.10+, optional CPU PyTorch | All parsers, rules, gates, reports, API, dashboard, CPU DDP/FSDP | Validated (see VERIFICATION.md) |

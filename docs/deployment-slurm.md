@@ -1,5 +1,7 @@
 # Slurm deployment
 
+![](diagrams/06-slurm-deployment.svg)
+
 1. Merge `infrastructure/slurm/slurm.conf.snippet` and `gres.conf.example` (`AutoDetect=nvml`) into the site
    configuration. For GPU accounting, use `AccountingStorageTRES=gres/gpu` and the NVML-enabled gather plugin.
 2. Build nccl-tests with MPI: `MPI_HOME=... workloads/nccl/build.sh`.

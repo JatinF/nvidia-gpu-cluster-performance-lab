@@ -66,6 +66,7 @@ bash scripts/demo.sh
 
 ## Path to hardware evidence
 
+0. One command on a GPU host runs every tier the host supports and records what it could not: `bash scripts/run_hardware_tiers.sh` (add `PEER=<ip>` for Tier 4).
 1. Tier 2: any single NVIDIA GPU. Run `pytest tests/hardware`, `nvcc workloads/cuda/membw.cu`,
    `gpulab benchmark --suite training --mode single`, vLLM against a 0.5B model, and `nsys profile`.
 2. Tier 3: an 8-GPU node. `workloads/nccl/build.sh` then `gpulab benchmark --suite nccl`; DDP/FSDP scaling.

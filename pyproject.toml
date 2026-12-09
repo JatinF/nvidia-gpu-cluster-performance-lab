@@ -62,3 +62,4 @@ ignore = ["S101", "S603", "S607", "S311", "B008", "B905", "S105", "S108", "S110"
 "workloads/**" = ["E402"]
 "scripts/**" = ["S"]
 "src/gpu_performance_lab/simulation/generator.py" = ["E501"]
+"scripts/draw_diagrams.py" = ["E501"]

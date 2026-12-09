@@ -1,5 +1,7 @@
 # Kubernetes deployment
 
+![](diagrams/05-kubernetes-deployment.svg)
+
 1. Install the NVIDIA GPU Operator with `infrastructure/kubernetes/gpu-operator/values.yaml`. This enables the
    DCGM exporter, GFD labels, the MIG manager and `driver.rdma` for GPUDirect RDMA. Pin the chart version.
 2. For RDMA, install the NVIDIA Network Operator and apply

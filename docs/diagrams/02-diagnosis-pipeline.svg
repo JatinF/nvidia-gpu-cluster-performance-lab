@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="680" viewBox="0 0 1400 680" font-family="'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" role="img" aria-label="Diagnosis pipeline: from raw tool output to a qualification decision">
+<title>Diagnosis pipeline: from raw tool output to a qualification decision</title>
+<rect x="0" y="0" width="1400" height="680" rx="14" fill="#fffdf8"/>
+<polygon points="39.3,108.6 235.6,108.3 235.1,229.5 38.2,230.0" fill="#ececec"/>
+<path d="M38.9,109.1 Q137.7,108.1 236.6,110.7 M39.2,110.3 Q138.5,109.7 237.7,110.2 M235.8,105.6 Q235.6,167.5 234.2,229.3 M235.7,105.4 Q235.8,167.9 235.2,230.5 M236.2,229.4 Q138.2,230.5 40.1,229.8 M237.4,229.9 Q138.3,229.3 39.3,230.6 M40.1,231.8 Q41.7,169.5 40.5,107.2 M39.2,230.8 Q39.8,168.9 40.6,106.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="137.5" y="149.7" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">Evidence bundle</text>
+<text x="137.5" y="174.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">captured files</text>
+<text x="137.5" y="191.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">or live tools</text>
+<polygon points="263.2,110.7 461.1,110.3 461.5,229.3 265.8,230.4" fill="#d6e6fb"/>
+<path d="M263.4,111.0 Q362.6,108.6 461.8,110.4 M263.1,110.3 Q363.0,109.5 462.9,110.7 M458.9,108.4 Q460.4,170.1 459.3,231.8 M460.6,107.6 Q458.9,170.0 459.4,232.4 M460.4,230.8 Q362.2,231.9 263.9,230.8 M460.1,229.7 Q362.1,232.0 264.0,231.0 M264.4,230.7 Q263.4,169.6 265.2,108.6 M264.8,230.4 Q265.5,170.2 265.1,110.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="362.5" y="149.7" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">Parsers</text>
+<text x="362.5" y="174.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">text → typed models</text>
+<text x="362.5" y="191.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">no subprocess</text>
+<polygon points="490.1,110.5 685.7,108.2 686.6,231.1 491.5,231.2" fill="#e9e0fa"/>
+<path d="M487.6,110.3 Q586.6,108.3 685.6,109.0 M487.7,109.6 Q586.6,107.6 685.6,108.9 M684.0,110.4 Q685.3,170.5 685.3,230.7 M684.7,109.3 Q683.0,170.8 684.2,232.2 M686.0,229.1 Q586.8,227.7 487.7,229.5 M686.1,229.0 Q587.6,231.2 489.1,230.1 M490.1,233.2 Q489.7,171.8 490.8,110.3 M489.7,231.4 Q491.0,170.7 490.6,110.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="587.5" y="141.1" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">EvidenceBundle</text>
+<text x="587.5" y="166.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">inventory · NCCL</text>
+<text x="587.5" y="183.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">DCGM · counters</text>
+<text x="587.5" y="200.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">workload JSON</text>
+<polygon points="714.3,108.9 911.2,111.9 911.4,231.2 716.3,231.0" fill="#fde0cf"/>
+<path d="M713.8,109.0 Q812.4,108.1 911.0,109.5 M714.5,111.0 Q813.2,113.3 912.0,111.0 M909.4,105.6 Q909.0,168.2 909.3,230.8 M910.9,106.9 Q909.5,169.4 910.0,231.8 M911.2,230.6 Q812.1,231.8 712.9,230.0 M911.0,229.6 Q812.0,230.8 713.0,231.0 M715.5,230.9 Q716.1,168.2 714.2,105.4 M715.7,230.8 Q716.2,169.0 715.7,107.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="812.5" y="149.7" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">17 rules</text>
+<text x="812.5" y="174.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">fire only on</text>
+<text x="812.5" y="191.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">observed evidence</text>
+<polygon points="939.4,110.2 1133.5,108.1 1136.9,230.6 940.1,231.7" fill="#fde0cf"/>
+<path d="M939.0,109.4 Q1038.5,108.2 1137.9,109.5 M938.5,109.5 Q1038.4,111.3 1138.3,109.2 M1135.2,109.5 Q1135.0,171.1 1134.8,232.8 M1135.1,108.6 Q1135.4,170.2 1133.9,231.7 M1134.3,229.9 Q1035.8,230.9 937.3,230.1 M1135.1,230.1 Q1036.2,229.3 937.4,229.1 M940.6,231.0 Q941.6,170.2 940.1,109.5 M939.9,231.2 Q940.5,170.1 940.0,108.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1037.5" y="149.7" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">Root-cause ranking</text>
+<text x="1037.5" y="174.6" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">severity × confidence</text>
+<text x="1037.5" y="191.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">symptom → explained_by</text>
+<polygon points="1164.8,110.1 1359.9,111.8 1360.8,231.5 1166.8,229.0" fill="#d5f0da"/>
+<path d="M1163.5,109.2 Q1263.2,107.5 1362.9,109.9 M1162.2,109.1 Q1263.2,111.8 1364.1,110.6 M1360.4,108.6 Q1361.4,171.2 1360.8,233.9 M1361.0,109.2 Q1359.5,171.6 1360.0,233.9 M1360.7,229.6 Q1261.6,228.6 1162.6,229.6 M1359.6,230.1 Q1261.4,230.3 1163.1,228.9 M1164.0,233.6 Q1163.7,171.3 1165.6,109.0 M1164.5,231.5 Q1163.9,169.5 1165.6,107.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1262.5" y="141.1" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">Gates + report</text>
+<text x="1262.5" y="166.0" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">tier-enforced</text>
+<text x="1262.5" y="183.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">QUALIFIED / NOT /</text>
+<text x="1262.5" y="200.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">INCOMPLETE</text>
+<path d="M241.9,170.5 Q250.2,170.0 258.4,169.7 M242.6,170.1 Q250.4,169.7 258.3,169.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M246.5,175.6 Q252.0,173.0 257.6,170.4 M246.6,175.3 Q252.5,172.5 258.3,169.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M246.3,164.2 Q252.2,167.3 258.0,170.4 M246.0,164.4 Q251.9,167.0 257.8,169.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M466.4,169.6 Q474.6,169.7 482.8,169.7 M466.7,170.0 Q474.6,169.8 482.6,169.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M471.1,175.2 Q477.1,172.6 483.2,170.0 M471.3,176.0 Q477.0,173.2 482.7,170.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M471.3,164.6 Q477.1,167.3 482.9,170.0 M471.7,164.2 Q477.5,167.2 483.3,170.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M691.9,169.8 Q699.6,169.6 707.4,169.5 M692.3,169.7 Q699.9,169.6 707.6,169.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M696.6,175.8 Q702.2,172.8 707.8,169.8 M696.3,175.4 Q702.1,172.6 708.0,169.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M696.7,164.4 Q702.3,167.4 707.8,170.4 M696.2,163.9 Q702.0,166.9 707.9,170.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M916.6,170.0 Q924.5,169.8 932.3,169.7 M916.9,169.4 Q924.6,169.5 932.4,169.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M921.4,175.7 Q927.3,172.9 933.2,170.1 M921.6,175.6 Q927.2,173.0 932.8,170.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M921.5,164.5 Q927.0,167.4 932.6,170.3 M921.4,164.6 Q927.3,167.1 933.3,169.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1142.0,170.4 Q1150.2,170.5 1158.4,170.4 M1142.5,170.2 Q1150.4,169.8 1158.3,169.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1146.0,175.5 Q1151.8,172.9 1157.7,170.3 M1146.4,175.8 Q1152.3,172.8 1158.2,170.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M1146.6,164.6 Q1152.3,167.3 1158.0,170.0 M1145.9,164.6 Q1151.9,167.1 1157.8,169.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M37.6,281.0 Q699.2,280.3 1360.8,279.7 M37.5,280.6 Q699.3,277.9 1361.1,280.3 M1360.5,279.0 Q1363.0,464.5 1360.1,649.9 M1359.5,279.8 Q1361.2,465.6 1360.4,651.4 M1362.0,649.2 Q700.5,646.4 39.0,649.3 M1363.0,648.9 Q700.5,647.0 38.1,650.7 M39.4,652.8 Q37.2,465.9 39.4,279.1 M40.1,652.8 Q39.7,466.2 39.2,279.6" fill="none" stroke="#e8590c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" opacity="0.9"/>
+<text x="54.0" y="300.0" font-size="18" text-anchor="start" dominant-baseline="central" fill="#e8590c" font-weight="600">Worked example: rdma-fallback scenario (synthetic fixture)</text>
+<polygon points="71.5,330.8 408.9,331.6 409.9,386.1 68.0,388.0" fill="#fde0cf"/>
+<path d="M67.4,329.7 Q239.1,327.2 410.8,330.7 M68.7,330.7 Q239.6,332.1 410.4,330.9 M409.7,326.2 Q410.6,357.8 411.1,389.4 M409.8,325.9 Q408.9,357.1 409.0,388.3 M410.6,387.5 Q238.4,388.2 66.3,387.3 M412.1,388.8 Q239.5,386.1 66.9,388.3 M70.5,390.8 Q70.9,359.2 70.5,327.7 M70.3,391.3 Q69.1,360.0 69.0,328.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="240.0" y="359.0" font-size="15.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">NCCL log: channels via NET/Socket</text>
+<polygon points="69.9,404.4 409.2,406.0 411.9,462.0 70.6,462.2" fill="#fde0cf"/>
+<path d="M67.0,404.3 Q239.0,405.1 410.9,405.9 M67.2,405.9 Q239.9,403.2 412.7,404.9 M409.7,403.3 Q409.4,433.1 409.4,462.8 M410.9,404.8 Q410.3,434.0 409.8,463.2 M410.5,462.5 Q240.1,462.3 69.7,462.2 M411.8,463.8 Q239.9,464.7 68.0,462.5 M71.0,465.4 Q70.2,433.8 70.8,402.2 M70.5,465.5 Q69.5,434.4 69.9,403.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="240.0" y="434.0" font-size="15.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">env: NCCL_IB_DISABLE=1</text>
+<polygon points="69.6,481.7 411.3,481.4 411.9,537.0 68.4,536.6" fill="#d6e6fb"/>
+<path d="M68.9,480.5 Q241.0,480.3 413.1,480.6 M68.0,479.0 Q240.7,481.7 413.3,479.4 M409.2,476.9 Q410.3,508.3 410.3,539.7 M409.1,477.5 Q410.0,508.2 410.2,539.0 M412.0,537.9 Q241.5,535.8 71.0,538.3 M412.3,537.4 Q240.9,537.0 69.4,539.0 M70.0,539.6 Q70.1,509.5 69.8,479.4 M70.9,538.6 Q69.8,509.1 69.0,479.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="240.0" y="509.0" font-size="15.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">ibstat: 8 RDMA ports Active</text>
+<polygon points="70.7,553.8 411.2,556.0 410.0,611.8 71.9,612.2" fill="#fbd5d5"/>
+<path d="M66.1,555.6 Q238.3,555.8 410.5,556.0 M66.0,554.4 Q238.4,557.6 410.7,555.4 M409.4,555.5 Q409.9,584.5 409.2,613.6 M409.8,555.3 Q409.6,585.2 410.8,615.1 M413.0,614.0 Q241.1,612.0 69.2,612.0 M413.5,612.7 Q240.9,615.5 68.3,612.3 M71.0,613.3 Q70.8,583.1 71.0,553.0 M70.7,614.8 Q70.2,583.7 69.9,552.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="240.0" y="584.0" font-size="15.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">busbw 94% below baseline</text>
+<polygon points="539.5,401.7 858.8,399.5 861.6,528.1 539.6,531.2" fill="#fbd5d5"/>
+<path d="M535.9,399.0 Q698.5,400.7 861.1,399.5 M537.8,399.6 Q698.7,401.0 859.7,401.0 M859.6,398.5 Q857.9,465.9 858.9,533.4 M860.3,399.9 Q859.7,466.1 859.0,532.3 M863.6,529.5 Q699.8,527.2 536.0,530.0 M863.1,530.7 Q699.9,529.1 536.7,530.7 M539.6,532.1 Q539.1,464.9 540.6,397.8 M540.6,531.9 Q540.0,464.8 539.0,397.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="700.0" y="436.1" font-size="19" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">GPU-NET-001</text>
+<text x="700.0" y="462.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">RDMA transport fallback</text>
+<text x="700.0" y="480.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">to TCP sockets</text>
+<text x="700.0" y="497.4" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">confidence: high (4 signals)</text>
+<path d="M411.8,359.6 Q472.8,381.5 533.5,404.2 M411.5,358.5 Q472.3,381.0 533.0,403.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M519.8,404.7 Q526.5,404.2 533.1,403.7 M520.4,404.9 Q526.5,404.4 532.7,403.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M524.0,394.1 Q528.6,398.6 533.2,403.3 M523.7,393.9 Q528.6,398.7 533.3,403.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M411.9,434.7 Q472.4,441.2 533.0,446.7 M412.2,434.6 Q472.3,441.4 532.5,447.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M521.1,451.8 Q526.8,449.3 532.6,446.8 M520.5,451.8 Q526.8,449.6 533.1,447.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M522.3,440.1 Q527.5,443.7 532.8,447.3 M521.6,440.2 Q527.4,443.5 533.1,446.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M411.5,508.6 Q472.1,499.9 532.7,490.6 M411.6,508.4 Q472.1,499.0 532.8,490.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M522.1,497.6 Q527.7,494.0 533.3,490.6 M521.9,497.8 Q527.5,494.2 533.0,490.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M520.3,486.9 Q526.6,488.6 532.9,490.3 M521.0,486.5 Q527.0,488.4 533.1,490.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M412.5,584.7 Q472.8,559.5 532.8,533.6 M411.6,583.3 Q472.8,559.2 533.5,533.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M524.3,544.0 Q528.6,538.8 533.0,533.7 M524.4,543.8 Q528.9,538.7 533.4,533.6" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M519.9,533.3 Q526.3,533.5 532.7,533.8 M520.4,532.9 Q526.7,533.6 533.0,534.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<polygon points="988.8,328.5 1331.8,331.9 1329.9,408.2 991.7,409.6" fill="#ececec"/>
+<path d="M987.1,329.3 Q1160.1,328.7 1333.1,329.4 M987.1,330.7 Q1159.5,329.5 1331.8,329.4 M1329.2,327.4 Q1330.8,369.9 1330.5,412.4 M1330.1,328.5 Q1330.3,370.4 1329.0,412.3 M1332.7,409.6 Q1160.2,410.3 987.6,410.2 M1332.7,409.9 Q1160.2,408.7 987.7,409.0 M990.6,412.6 Q990.2,370.5 989.9,328.4 M989.1,411.1 Q989.4,369.7 989.8,328.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" opacity="1.0"/>
+<text x="1160.0" y="358.4" font-size="15.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">GPU-NET-002 low busbw</text>
+<text x="1160.0" y="382.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">symptom</text>
+<polygon points="990.0,448.2 1330.5,448.3 1330.9,531.1 990.0,528.2" fill="#ececec"/>
+<path d="M989.0,449.2 Q1160.6,451.5 1332.3,451.1 M988.7,449.3 Q1160.6,452.4 1332.6,450.0 M1330.6,447.3 Q1329.3,488.8 1329.0,530.3 M1329.2,447.2 Q1330.1,489.3 1329.5,531.4 M1331.4,529.5 Q1158.9,532.3 986.3,529.6 M1331.3,529.3 Q1159.3,527.5 987.3,530.4 M989.2,530.7 Q990.5,488.6 990.3,446.6 M990.1,530.9 Q991.5,488.4 990.8,446.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" opacity="1.0"/>
+<text x="1160.0" y="478.4" font-size="15.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">GPU-NET-003 high latency</text>
+<text x="1160.0" y="502.9" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">symptom</text>
+<polygon points="990.5,564.6 1331.2,564.1 1332.0,627.3 989.4,628.1" fill="#ffffff"/>
+<path d="M988.8,564.0 Q1160.1,565.1 1331.4,564.5 M989.3,565.2 Q1160.2,561.9 1331.1,564.6 M1330.3,564.7 Q1330.7,596.6 1330.0,628.5 M1329.4,565.2 Q1329.4,595.9 1328.9,626.5 M1329.8,627.2 Q1159.3,626.0 988.8,626.3 M1330.4,626.2 Q1160.0,628.4 989.5,626.4 M990.8,628.0 Q989.5,595.0 989.8,561.9 M990.3,627.5 Q989.9,595.1 989.7,562.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1160.0" y="584.4" font-size="14.5" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">validate first:</text>
+<text x="1160.0" y="608.3" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">ibv_devinfo · rdma link · NCCL env</text>
+<path d="M983.6,406.9 Q925.3,419.7 866.7,431.0 M983.0,406.4 Q924.8,417.7 866.7,429.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" opacity="1.0"/>
+<path d="M876.9,422.7 Q872.2,426.5 867.4,430.2 M877.4,422.6 Q872.3,426.7 867.1,430.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M879.4,433.5 Q873.0,432.1 866.6,430.9 M879.8,433.2 Q873.5,432.0 867.3,430.7" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="925.0" y="402.5" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">explained_by</text>
+<path d="M983.3,480.3 Q925.0,477.4 866.6,473.6 M982.4,480.2 Q924.9,476.7 867.3,474.3" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" opacity="1.0"/>
+<path d="M879.2,468.9 Q873.1,471.4 867.0,474.0 M879.0,468.9 Q873.1,471.7 867.1,474.5" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M878.7,479.9 Q872.8,476.9 866.8,473.8 M878.8,480.6 Q872.8,477.5 866.8,474.4" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="925.0" y="493.2" font-size="13.5" text-anchor="middle" dominant-baseline="central" fill="#5f6368" font-weight="400">explained_by</text>
+<text x="36.0" y="36.0" font-size="26" text-anchor="start" dominant-baseline="central" fill="#1e1e1e" font-weight="700">Diagnosis pipeline: from raw tool output to a qualification decision</text>
+<text x="36.0" y="66.0" font-size="14.5" text-anchor="start" dominant-baseline="central" fill="#5f6368" font-weight="400">Parsers take text, not processes: live runs, customer captures and synthetic fixtures all use the same code.</text>
+</svg>
