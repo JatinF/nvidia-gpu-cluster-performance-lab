@@ -1,0 +1,8 @@
+description: Multiple GPUs in one node. Intra-node NCCL, DDP/FSDP scaling, GPU-to-GPU communication.
+required_tier: multi_gpu
+suites: [discovery, nccl, training_gpu, inference, dcgm, nsight]
+required_capabilities: [nvidia_driver, "gpu>=2"]
+hardware:
+  gpus_per_node: 8
+  nodes: 1
+  verified: false

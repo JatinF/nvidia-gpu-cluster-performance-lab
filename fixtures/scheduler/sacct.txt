@@ -1,0 +1,5 @@
+JobID|JobName|State|Elapsed|AllocTRES|NodeList
+1001|nccl-benchmark|COMPLETED|00:12:30|billing=64,cpu=64,gres/gpu=8,mem=512G,node=2|sim-node[01-02]
+1001.batch|batch|COMPLETED|00:12:30|cpu=32,mem=256G,node=1|sim-node01
+1002|train-ddp|FAILED|1-02:00:00|billing=128,cpu=128,gres/gpu:h100=16,mem=1T,node=2|sim-node[01-02]
+1003|inference|RUNNING|45:10|cpu=8,gres/gpu=1,node=1|sim-node03

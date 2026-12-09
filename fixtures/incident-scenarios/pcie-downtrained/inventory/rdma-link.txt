@@ -1,0 +1,8 @@
+link mlx5_0/1 state ACTIVE physical_state LINK_UP
+link mlx5_1/1 state ACTIVE physical_state LINK_UP
+link mlx5_2/1 state ACTIVE physical_state LINK_UP
+link mlx5_3/1 state ACTIVE physical_state LINK_UP
+link mlx5_4/1 state ACTIVE physical_state LINK_UP
+link mlx5_5/1 state ACTIVE physical_state LINK_UP
+link mlx5_6/1 state ACTIVE physical_state LINK_UP
+link mlx5_7/1 state ACTIVE physical_state LINK_UP

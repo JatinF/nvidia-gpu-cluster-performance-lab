@@ -1,0 +1,308 @@
+[
+  {
+    "run_id": "5049062120e6",
+    "suite": "nccl",
+    "name": "all_reduce",
+    "status": "SKIPPED",
+    "tier": "cpu_measurement",
+    "reason": "no NVIDIA GPU detected (nvidia-smi unavailable or 0 GPUs)",
+    "metrics": {},
+    "units": {},
+    "repetitions": 0,
+    "config": {},
+    "commands": [
+      {
+        "argv": [
+          "./build/all_reduce_perf",
+          "-b",
+          "8",
+          "-e",
+          "128M",
+          "-f",
+          "2",
+          "-n",
+          "20",
+          "-w",
+          "5",
+          "-c",
+          "1",
+          "-g",
+          "1"
+        ],
+        "returncode": null,
+        "duration_s": null,
+        "stdout_path": null,
+        "timed_out": false,
+        "env_overrides": {}
+      }
+    ],
+    "raw_log": null,
+    "provenance": {
+      "timestamp": "2026-12-09T01:46:16+00:00",
+      "hostname": "local-dev-host",
+      "git_commit": "uncommitted",
+      "git_dirty": true,
+      "tool_versions": {
+        "gpu_performance_lab": "0.1.0",
+        "torch": "2.14.1+cpu"
+      },
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  },
+  {
+    "run_id": "5049062120e6",
+    "suite": "nccl",
+    "name": "all_gather",
+    "status": "SKIPPED",
+    "tier": "cpu_measurement",
+    "reason": "no NVIDIA GPU detected (nvidia-smi unavailable or 0 GPUs)",
+    "metrics": {},
+    "units": {},
+    "repetitions": 0,
+    "config": {},
+    "commands": [
+      {
+        "argv": [
+          "./build/all_gather_perf",
+          "-b",
+          "8",
+          "-e",
+          "128M",
+          "-f",
+          "2",
+          "-n",
+          "20",
+          "-w",
+          "5",
+          "-c",
+          "1",
+          "-g",
+          "1"
+        ],
+        "returncode": null,
+        "duration_s": null,
+        "stdout_path": null,
+        "timed_out": false,
+        "env_overrides": {}
+      }
+    ],
+    "raw_log": null,
+    "provenance": {
+      "timestamp": "2026-12-09T01:46:16+00:00",
+      "hostname": "local-dev-host",
+      "git_commit": "uncommitted",
+      "git_dirty": true,
+      "tool_versions": {
+        "gpu_performance_lab": "0.1.0",
+        "torch": "2.14.1+cpu"
+      },
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  },
+  {
+    "run_id": "5049062120e6",
+    "suite": "nccl",
+    "name": "reduce_scatter",
+    "status": "SKIPPED",
+    "tier": "cpu_measurement",
+    "reason": "no NVIDIA GPU detected (nvidia-smi unavailable or 0 GPUs)",
+    "metrics": {},
+    "units": {},
+    "repetitions": 0,
+    "config": {},
+    "commands": [
+      {
+        "argv": [
+          "./build/reduce_scatter_perf",
+          "-b",
+          "8",
+          "-e",
+          "128M",
+          "-f",
+          "2",
+          "-n",
+          "20",
+          "-w",
+          "5",
+          "-c",
+          "1",
+          "-g",
+          "1"
+        ],
+        "returncode": null,
+        "duration_s": null,
+        "stdout_path": null,
+        "timed_out": false,
+        "env_overrides": {}
+      }
+    ],
+    "raw_log": null,
+    "provenance": {
+      "timestamp": "2026-12-09T01:46:16+00:00",
+      "hostname": "local-dev-host",
+      "git_commit": "uncommitted",
+      "git_dirty": true,
+      "tool_versions": {
+        "gpu_performance_lab": "0.1.0",
+        "torch": "2.14.1+cpu"
+      },
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  },
+  {
+    "run_id": "5049062120e6",
+    "suite": "nccl",
+    "name": "alltoall",
+    "status": "SKIPPED",
+    "tier": "cpu_measurement",
+    "reason": "no NVIDIA GPU detected (nvidia-smi unavailable or 0 GPUs)",
+    "metrics": {},
+    "units": {},
+    "repetitions": 0,
+    "config": {},
+    "commands": [
+      {
+        "argv": [
+          "./build/alltoall_perf",
+          "-b",
+          "8",
+          "-e",
+          "128M",
+          "-f",
+          "2",
+          "-n",
+          "20",
+          "-w",
+          "5",
+          "-c",
+          "1",
+          "-g",
+          "1"
+        ],
+        "returncode": null,
+        "duration_s": null,
+        "stdout_path": null,
+        "timed_out": false,
+        "env_overrides": {}
+      }
+    ],
+    "raw_log": null,
+    "provenance": {
+      "timestamp": "2026-12-09T01:46:16+00:00",
+      "hostname": "local-dev-host",
+      "git_commit": "uncommitted",
+      "git_dirty": true,
+      "tool_versions": {
+        "gpu_performance_lab": "0.1.0",
+        "torch": "2.14.1+cpu"
+      },
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  },
+  {
+    "run_id": "5049062120e6",
+    "suite": "nccl",
+    "name": "broadcast",
+    "status": "SKIPPED",
+    "tier": "cpu_measurement",
+    "reason": "no NVIDIA GPU detected (nvidia-smi unavailable or 0 GPUs)",
+    "metrics": {},
+    "units": {},
+    "repetitions": 0,
+    "config": {},
+    "commands": [
+      {
+        "argv": [
+          "./build/broadcast_perf",
+          "-b",
+          "8",
+          "-e",
+          "128M",
+          "-f",
+          "2",
+          "-n",
+          "20",
+          "-w",
+          "5",
+          "-c",
+          "1",
+          "-g",
+          "1"
+        ],
+        "returncode": null,
+        "duration_s": null,
+        "stdout_path": null,
+        "timed_out": false,
+        "env_overrides": {}
+      }
+    ],
+    "raw_log": null,
+    "provenance": {
+      "timestamp": "2026-12-09T01:46:16+00:00",
+      "hostname": "local-dev-host",
+      "git_commit": "uncommitted",
+      "git_dirty": true,
+      "tool_versions": {
+        "gpu_performance_lab": "0.1.0",
+        "torch": "2.14.1+cpu"
+      },
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  },
+  {
+    "run_id": "5049062120e6",
+    "suite": "nccl",
+    "name": "sendrecv",
+    "status": "SKIPPED",
+    "tier": "cpu_measurement",
+    "reason": "no NVIDIA GPU detected (nvidia-smi unavailable or 0 GPUs)",
+    "metrics": {},
+    "units": {},
+    "repetitions": 0,
+    "config": {},
+    "commands": [
+      {
+        "argv": [
+          "./build/sendrecv_perf",
+          "-b",
+          "8",
+          "-e",
+          "128M",
+          "-f",
+          "2",
+          "-n",
+          "20",
+          "-w",
+          "5",
+          "-c",
+          "1",
+          "-g",
+          "1"
+        ],
+        "returncode": null,
+        "duration_s": null,
+        "stdout_path": null,
+        "timed_out": false,
+        "env_overrides": {}
+      }
+    ],
+    "raw_log": null,
+    "provenance": {
+      "timestamp": "2026-12-09T01:46:16+00:00",
+      "hostname": "local-dev-host",
+      "git_commit": "uncommitted",
+      "git_dirty": true,
+      "tool_versions": {
+        "gpu_performance_lab": "0.1.0",
+        "torch": "2.14.1+cpu"
+      },
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  }
+]

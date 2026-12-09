@@ -1,0 +1,16 @@
+image:
+  repository: ghcr.io/example/gpu-performance-lab
+  digest: ""            # REQUIRED: sha256:... of a validated build; the chart refuses to render without it
+namespace: gpulab
+benchmark:
+  enabled: true
+  suite: nccl
+  gpus: 8
+  rdmaResource: ""      # e.g. rdma/rdma_shared_device_a when the Network Operator is installed
+  nodeSelector: {}
+  activeDeadlineSeconds: 3600
+api:
+  enabled: false
+  replicas: 1
+  # Privileged endpoints stay disabled unless a token Secret is referenced.
+  tokenSecretName: ""

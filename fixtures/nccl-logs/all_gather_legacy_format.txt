@@ -1,0 +1,20 @@
+# SYNTHETIC FIXTURE - legacy nccl-tests column layout (no redop/root columns)
+# nThread 1 nGpus 4 minBytes 1024 maxBytes 1048576 step: 4(factor) warmup iters: 5 iters: 20 validation: 1
+#
+# Using devices
+#   Rank  0 Pid  11111 on  workstation device  0 [0x01] NVIDIA RTX A6000
+#   Rank  1 Pid  11111 on  workstation device  1 [0x21] NVIDIA RTX A6000
+#   Rank  2 Pid  11111 on  workstation device  2 [0x41] NVIDIA RTX A6000
+#   Rank  3 Pid  11111 on  workstation device  3 [0x61] NVIDIA RTX A6000
+#
+#                                             out-of-place                       in-place
+#       size         count    type     time   algbw   busbw  error     time   algbw   busbw  error
+#        (B)    (elements)             (us)  (GB/s)  (GB/s)             (us)  (GB/s)  (GB/s)
+        1024            64   float    18.10    0.06    0.04      0    17.90    0.06    0.04      0
+        4096           256   float    18.70    0.22    0.16      0    18.40    0.22    0.17      0
+       16384          1024   float    21.30    0.77    0.58      0    21.00    0.78    0.59      0
+       65536          4096   float    33.90    1.93    1.45      0    33.10    1.98    1.49      0
+      262144         16384   float    72.40    3.62    2.72      0    71.80    3.65    2.74      0
+     1048576         65536   float   215.30    4.87    3.65      0   214.90    4.88    3.66      0
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 1.4625

@@ -1,0 +1,42 @@
+# Hardware validation (Tier 2-4). Runs ONLY on a self-hosted runner labelled `gpu` and only when
+# triggered manually. Hosted CI never claims GPU results. Results are uploaded as artifacts tagged with
+# the evidence tier the workloads report; copy validated runs into results/hardware-validated/.
+name: gpu-benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Qualification profile
+        default: single-gpu
+      suites:
+        description: Space-separated suites (nccl training storage)
+        default: "nccl training"
+permissions:
+  contents: read
+jobs:
+  gpu:
+    runs-on: [self-hosted, gpu]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: pip install -e ".[dev]" && pip install "torch>=2.2"
+      - name: Discover and preflight
+        run: |
+          mkdir -p results/hardware-run
+          gpulab discover --capture results/hardware-run/capture -o results/hardware-run/inventory.json
+          gpulab preflight --profile "${{ inputs.profile }}" | tee results/hardware-run/preflight.json || true
+      - name: Build nccl-tests
+        run: workloads/nccl/build.sh
+      - name: Benchmarks
+        run: |
+          for s in ${{ inputs.suites }}; do
+            gpulab benchmark --suite "$s" --mode ddp --nproc "$(nvidia-smi -L | wc -l)" -o "results/hardware-run/$s.json" || true
+          done
+      - name: Hardware tests
+        run: pytest -q tests/hardware -m hardware --junitxml=results/hardware-run/pytest-hardware.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hardware-run-${{ github.run_id }}
+          path: results/hardware-run

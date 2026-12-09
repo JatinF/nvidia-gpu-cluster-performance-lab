@@ -1,0 +1,6 @@
+# Read-only evidence collection: runs the same discovery commands as `gpulab discover`
+# and fetches the raw outputs so they can be parsed offline (`gpulab discover --from-dir`).
+- hosts: gpu_nodes
+  gather_facts: false
+  become: false
+  roles: [gpu_node]

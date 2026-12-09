@@ -1,0 +1,24 @@
+{
+  "fio version": "fio-3.36",
+  "jobs": [
+    {
+      "jobname": "checkpoint-read",
+      "read": {
+        "io_bytes": 7235174400,
+        "bw": 235520,
+        "iops": 230.0,
+        "lat_ns": {
+          "mean": 31000000
+        },
+        "clat_ns": {
+          "percentile": {
+            "99.000000": 89000000
+          }
+        }
+      },
+      "write": {
+        "io_bytes": 0
+      }
+    }
+  ]
+}

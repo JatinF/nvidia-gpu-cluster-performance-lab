@@ -1,0 +1,39 @@
+hca_id:	mlx5_0
+	transport:			InfiniBand (0)
+	fw_ver:				28.39.1002
+	vendor_id:			0x02c9
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_1
+	transport:			InfiniBand (0)
+	fw_ver:				28.39.1002
+	vendor_id:			0x02c9
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_2
+	transport:			InfiniBand (0)
+	fw_ver:				28.39.1002
+	vendor_id:			0x02c9
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_3
+	transport:			InfiniBand (0)
+	fw_ver:				28.39.1002
+	vendor_id:			0x02c9
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand

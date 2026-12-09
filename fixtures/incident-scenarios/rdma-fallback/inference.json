@@ -1,0 +1,7 @@
+{
+  "e2e_p95_ms": 2310.0,
+  "ttft_p95_ms": 182.0,
+  "output_tokens_per_s": 11250.0,
+  "kv_cache_util_max": 0.71,
+  "concurrency": 32
+}

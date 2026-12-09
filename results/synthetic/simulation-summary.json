@@ -1,0 +1,204 @@
+[
+  {
+    "scenario": "healthy-baseline",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [],
+    "primary": null,
+    "findings": [],
+    "match": true
+  },
+  {
+    "scenario": "rdma-fallback",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-NET-001"
+    ],
+    "primary": "GPU-NET-001",
+    "findings": [
+      "GPU-NET-001",
+      "GPU-NET-003",
+      "GPU-NET-002"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "gdr-disabled",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-NET-006"
+    ],
+    "primary": "GPU-NET-006",
+    "findings": [
+      "GPU-NET-006",
+      "GPU-NET-002"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "gpu-nic-numa-mismatch",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-TOPO-001"
+    ],
+    "primary": "GPU-TOPO-001",
+    "findings": [
+      "GPU-TOPO-001",
+      "GPU-NET-002"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "pcie-downtrained",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-PCIE-001"
+    ],
+    "primary": "GPU-PCIE-001",
+    "findings": [
+      "GPU-PCIE-001",
+      "GPU-NET-002"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "roce-pfc-storm",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-NET-004"
+    ],
+    "primary": "GPU-NET-004",
+    "findings": [
+      "GPU-NET-004",
+      "GPU-NET-003",
+      "GPU-NET-002"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "ib-link-degraded",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-NET-005"
+    ],
+    "primary": "GPU-NET-005",
+    "findings": [
+      "GPU-NET-005",
+      "GPU-NET-002"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "dataloader-bottleneck",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-UTIL-001"
+    ],
+    "primary": "GPU-UTIL-001",
+    "findings": [
+      "GPU-UTIL-001"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "straggler-gpu",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-UTIL-002"
+    ],
+    "primary": "GPU-UTIL-002",
+    "findings": [
+      "GPU-UTIL-002"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "thermal-throttle",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-THERM-001"
+    ],
+    "primary": "GPU-THERM-001",
+    "findings": [
+      "GPU-THERM-001"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "xid-errors",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-HW-001"
+    ],
+    "primary": "GPU-HW-001",
+    "findings": [
+      "GPU-HW-001",
+      "GPU-UTIL-002"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "ecc-uncorrectable",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-HW-002",
+      "GPU-HW-001"
+    ],
+    "primary": "GPU-HW-001",
+    "findings": [
+      "GPU-HW-001",
+      "GPU-HW-002"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "nvlink-down",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-NVL-001"
+    ],
+    "primary": "GPU-NVL-001",
+    "findings": [
+      "GPU-NVL-001",
+      "GPU-NET-002"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "inference-kv-saturation",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-INF-001",
+      "GPU-MEM-001"
+    ],
+    "primary": "GPU-INF-001",
+    "findings": [
+      "GPU-INF-001",
+      "GPU-MEM-001"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "training-oom",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-MEM-001"
+    ],
+    "primary": "GPU-MEM-001",
+    "findings": [
+      "GPU-MEM-001"
+    ],
+    "match": true
+  },
+  {
+    "scenario": "slow-checkpoint",
+    "evidence_tier": "synthetic_fixture",
+    "expected": [
+      "GPU-STOR-001"
+    ],
+    "primary": "GPU-STOR-001",
+    "findings": [
+      "GPU-STOR-001"
+    ],
+    "match": true
+  }
+]

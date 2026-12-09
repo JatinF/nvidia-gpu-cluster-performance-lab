@@ -1,0 +1,10 @@
+{
+  "samples_per_s": 760.0,
+  "tokens_per_s": 7540000.0,
+  "step_time_median_s": 0.278,
+  "dataloader_wait_fraction": 0.47,
+  "straggler_ratio": 1.02,
+  "world_size": 16,
+  "checkpoint_fraction_of_step_time": 0.02,
+  "host_cpu_util_pct": 97
+}

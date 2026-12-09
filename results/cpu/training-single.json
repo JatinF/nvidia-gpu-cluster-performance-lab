@@ -1,0 +1,83 @@
+{
+  "run_id": "909b943908b9",
+  "suite": "training",
+  "name": "single",
+  "status": "PASS",
+  "tier": "cpu_measurement",
+  "reason": "",
+  "metrics": {
+    "workload": "train_single_gpu",
+    "mode": "single",
+    "device": "cpu",
+    "world_size": 1,
+    "evidence_tier": "cpu_measurement",
+    "precision": "fp32",
+    "batch_size": 8,
+    "grad_accum": 1,
+    "grad_checkpointing": false,
+    "params": 7386624,
+    "final_loss": 9.1731,
+    "peak_memory_mib": null,
+    "step_time_median_s": 0.32093,
+    "step_time_p90_s": 0.36888,
+    "samples_per_s": 24.93,
+    "tokens_per_s": 3190.7,
+    "measured_steps": 10,
+    "checkpoint_save_s": 0.0334,
+    "checkpoint_load_s": 0.0161,
+    "checkpoint_bytes": 29559187,
+    "checkpoint_integrity_ok": true,
+    "torch": "2.14.1+cpu",
+    "host": "local-dev-host"
+  },
+  "units": {
+    "step_time": "s",
+    "samples_per_s": "samples/s",
+    "tokens_per_s": "tokens/s",
+    "memory": "MiB"
+  },
+  "repetitions": 10,
+  "config": {
+    "mode": "single",
+    "nproc": 2,
+    "steps": 10,
+    "batch_size": 8,
+    "precision": "fp32",
+    "checkpoint": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "C:/Users/<user>/AppData/Local/Programs/Python/Python312/python.exe",
+        "F:\\agy\\github\\nvidia-gpu-cluster-performance-lab\\workloads\\training\\train_single_gpu.py",
+        "--steps",
+        "10",
+        "--batch-size",
+        "8",
+        "--precision",
+        "fp32",
+        "--grad-accum",
+        "1",
+        "--checkpoint"
+      ],
+      "returncode": 0,
+      "duration_s": 7.903,
+      "stdout_path": null,
+      "timed_out": false,
+      "env_overrides": {}
+    }
+  ],
+  "raw_log": "GPULAB_METRICS {\"workload\": \"train_single_gpu\", \"mode\": \"single\", \"device\": \"cpu\", \"world_size\": 1, \"evidence_tier\": \"cpu_measurement\", \"precision\": \"fp32\", \"batch_size\": 8, \"grad_accum\": 1, \"grad_checkpointing\": false, \"params\": 7386624, \"final_loss\": 9.1731, \"peak_memory_mib\": null, \"step_time_median_s\": 0.32093, \"step_time_p90_s\": 0.36888, \"samples_per_s\": 24.93, \"tokens_per_s\": 3190.7, \"measured_steps\": 10, \"checkpoint_save_s\": 0.0334, \"checkpoint_load_s\": 0.0161, \"checkpoint_bytes\": 29559187, \"checkpoint_integrity_ok\": true, \"torch\": \"2.14.1+cpu\", \"host\": \"local-dev-host\"}\n",
+  "provenance": {
+    "timestamp": "2026-12-09T01:22:56+00:00",
+    "hostname": "local-dev-host",
+    "git_commit": "uncommitted",
+    "git_dirty": true,
+    "tool_versions": {
+      "gpu_performance_lab": "0.1.0",
+      "torch": "2.14.1+cpu"
+    },
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

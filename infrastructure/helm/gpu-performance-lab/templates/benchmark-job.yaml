@@ -1,0 +1,44 @@
+{{- if .Values.benchmark.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-{{ .Values.benchmark.suite }}
+  namespace: {{ .Values.namespace }}
+  labels:
+    app.kubernetes.io/name: gpu-performance-lab
+    gpulab/suite: {{ .Values.benchmark.suite }}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: {{ .Values.benchmark.activeDeadlineSeconds }}
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      {{- with .Values.benchmark.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: benchmark
+          image: {{ include "gpulab.image" . }}
+          args: ["benchmark", "--suite", "{{ .Values.benchmark.suite }}", "--output", "/results/result.json"]
+          env:
+            - {name: NCCL_DEBUG, value: INFO}
+          resources:
+            limits:
+              nvidia.com/gpu: {{ .Values.benchmark.gpus }}
+              {{- if .Values.benchmark.rdmaResource }}
+              {{ .Values.benchmark.rdmaResource }}: 1
+              {{- end }}
+          {{- if .Values.benchmark.rdmaResource }}
+          securityContext:
+            capabilities: {add: [IPC_LOCK]}
+          {{- end }}
+          volumeMounts:
+            - {name: results, mountPath: /results}
+            - {name: dshm, mountPath: /dev/shm}
+      volumes:
+        - {name: results, emptyDir: {}}
+        - {name: dshm, emptyDir: {medium: Memory}}
+{{- end }}

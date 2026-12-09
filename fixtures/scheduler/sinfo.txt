@@ -1,0 +1,4 @@
+sim-node01|gpu*|idle|gpu:h100:8|224|2063000
+sim-node02|gpu*|allocated|gpu:h100:8|224|2063000
+sim-node03|debug|drain|gpu:h100:8(S:0-1)|224|2063000
+cpu-node01|cpu|idle|(null)|64|512000

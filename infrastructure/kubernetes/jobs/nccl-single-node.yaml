@@ -1,0 +1,31 @@
+# Single-node NCCL all_reduce benchmark. Replace the image digest with a validated build.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: gpulab-nccl-single-node
+  namespace: gpulab
+  labels: {app.kubernetes.io/name: gpu-performance-lab, gpulab/suite: nccl}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      serviceAccountName: gpulab-runner
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: benchmark
+          image: ghcr.io/example/gpu-performance-lab@sha256:REPLACE_WITH_VALIDATED_DIGEST
+          command: ["/opt/nccl-tests/build/all_reduce_perf"]
+          args: ["-b", "8", "-e", "8G", "-f", "2", "-g", "8", "-c", "1"]
+          env:
+            - {name: NCCL_DEBUG, value: INFO}
+            - {name: NCCL_DEBUG_SUBSYS, value: "INIT,NET,GRAPH"}
+          resources:
+            limits: {nvidia.com/gpu: 8}
+          volumeMounts:
+            - {name: dshm, mountPath: /dev/shm}
+      volumes:
+        - name: dshm
+          emptyDir: {medium: Memory, sizeLimit: 64Gi}

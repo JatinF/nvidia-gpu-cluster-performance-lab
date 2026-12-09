@@ -1,0 +1,264 @@
+
+==============NVSMI LOG==============
+
+Timestamp                                 : Mon Dec  7 10:00:00 2026
+Driver Version                            : 550.90.07
+CUDA Version                              : 12.4
+
+Attached GPUs                             : 8
+GPU 00000000:18:00.0
+    Product Name                          : NVIDIA H100 80GB HBM3
+    GPU UUID                              : GPU-227809aa-3162-fdd8-aa7f-afa5f70f22ab
+    MIG Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    PCI
+        Bus                               : 0x18
+        GPU Link Info
+            PCIe Generation
+                Max                       : 5
+                Current                   : 5
+            Link Width
+                Max                       : 16x
+                Current                   : 16x
+    Clocks Event Reasons
+        Idle                              : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+        SW Thermal Slowdown               : Not Active
+        HW Thermal Slowdown               : Not Active
+    ECC Errors
+        Volatile
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 0
+            DRAM Uncorrectable            : 0
+        Aggregate
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 2
+            DRAM Uncorrectable            : 0
+GPU 00000000:2A:00.0
+    Product Name                          : NVIDIA H100 80GB HBM3
+    GPU UUID                              : GPU-dfd87de3-0aa7-c194-89e5-93933d6c83d8
+    MIG Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    PCI
+        Bus                               : 0x2A
+        GPU Link Info
+            PCIe Generation
+                Max                       : 5
+                Current                   : 5
+            Link Width
+                Max                       : 16x
+                Current                   : 16x
+    Clocks Event Reasons
+        Idle                              : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+        SW Thermal Slowdown               : Not Active
+        HW Thermal Slowdown               : Not Active
+    ECC Errors
+        Volatile
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 0
+            DRAM Uncorrectable            : 0
+        Aggregate
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 2
+            DRAM Uncorrectable            : 0
+GPU 00000000:3A:00.0
+    Product Name                          : NVIDIA H100 80GB HBM3
+    GPU UUID                              : GPU-dd390c0e-f4a9-1ece-0efd-1f3ff3d87499
+    MIG Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    PCI
+        Bus                               : 0x3A
+        GPU Link Info
+            PCIe Generation
+                Max                       : 5
+                Current                   : 5
+            Link Width
+                Max                       : 16x
+                Current                   : 16x
+    Clocks Event Reasons
+        Idle                              : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+        SW Thermal Slowdown               : Not Active
+        HW Thermal Slowdown               : Not Active
+    ECC Errors
+        Volatile
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 0
+            DRAM Uncorrectable            : 0
+        Aggregate
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 2
+            DRAM Uncorrectable            : 0
+GPU 00000000:5D:00.0
+    Product Name                          : NVIDIA H100 80GB HBM3
+    GPU UUID                              : GPU-73c8b354-98c7-2f19-1287-6f88324e4330
+    MIG Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    PCI
+        Bus                               : 0x5D
+        GPU Link Info
+            PCIe Generation
+                Max                       : 5
+                Current                   : 5
+            Link Width
+                Max                       : 16x
+                Current                   : 16x
+    Clocks Event Reasons
+        Idle                              : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+        SW Thermal Slowdown               : Not Active
+        HW Thermal Slowdown               : Not Active
+    ECC Errors
+        Volatile
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 0
+            DRAM Uncorrectable            : 0
+        Aggregate
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 2
+            DRAM Uncorrectable            : 0
+GPU 00000000:9A:00.0
+    Product Name                          : NVIDIA H100 80GB HBM3
+    GPU UUID                              : GPU-a5ac3a0c-d603-91fb-2757-8c3b0e7e0c98
+    MIG Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    PCI
+        Bus                               : 0x9A
+        GPU Link Info
+            PCIe Generation
+                Max                       : 5
+                Current                   : 5
+            Link Width
+                Max                       : 16x
+                Current                   : 16x
+    Clocks Event Reasons
+        Idle                              : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+        SW Thermal Slowdown               : Not Active
+        HW Thermal Slowdown               : Not Active
+    ECC Errors
+        Volatile
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 0
+            DRAM Uncorrectable            : 0
+        Aggregate
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 2
+            DRAM Uncorrectable            : 0
+GPU 00000000:AB:00.0
+    Product Name                          : NVIDIA H100 80GB HBM3
+    GPU UUID                              : GPU-0290bacc-2bcf-95dd-453a-3c32ff0ce2dc
+    MIG Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    PCI
+        Bus                               : 0xAB
+        GPU Link Info
+            PCIe Generation
+                Max                       : 5
+                Current                   : 5
+            Link Width
+                Max                       : 16x
+                Current                   : 16x
+    Clocks Event Reasons
+        Idle                              : Not Active
+        SW Power Cap                      : Active
+        HW Slowdown                       : Not Active
+        SW Thermal Slowdown               : Not Active
+        HW Thermal Slowdown               : Not Active
+    ECC Errors
+        Volatile
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 0
+            DRAM Uncorrectable            : 0
+        Aggregate
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 2
+            DRAM Uncorrectable            : 0
+GPU 00000000:BA:00.0
+    Product Name                          : NVIDIA H100 80GB HBM3
+    GPU UUID                              : GPU-9be2fa32-b59b-6c20-a918-6947091c31cb
+    MIG Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    PCI
+        Bus                               : 0xBA
+        GPU Link Info
+            PCIe Generation
+                Max                       : 5
+                Current                   : 5
+            Link Width
+                Max                       : 16x
+                Current                   : 16x
+    Clocks Event Reasons
+        Idle                              : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+        SW Thermal Slowdown               : Not Active
+        HW Thermal Slowdown               : Not Active
+    ECC Errors
+        Volatile
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 0
+            DRAM Uncorrectable            : 0
+        Aggregate
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 2
+            DRAM Uncorrectable            : 0
+GPU 00000000:DB:00.0
+    Product Name                          : NVIDIA H100 80GB HBM3
+    GPU UUID                              : GPU-b3f66440-1f42-7a7d-de2a-31d73a8dea5c
+    MIG Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    PCI
+        Bus                               : 0xDB
+        GPU Link Info
+            PCIe Generation
+                Max                       : 5
+                Current                   : 5
+            Link Width
+                Max                       : 16x
+                Current                   : 16x
+    Clocks Event Reasons
+        Idle                              : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+        SW Thermal Slowdown               : Not Active
+        HW Thermal Slowdown               : Not Active
+    ECC Errors
+        Volatile
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 0
+            DRAM Uncorrectable            : 0
+        Aggregate
+            SRAM Correctable              : 0
+            SRAM Uncorrectable            : 0
+            DRAM Correctable              : 2
+            DRAM Uncorrectable            : 0

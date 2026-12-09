@@ -1,0 +1,775 @@
+{
+  "title": "GPU Cluster Performance & Qualification Report: rdma-fallback",
+  "customer": "Reference evaluation",
+  "profile": "cpu-simulation",
+  "evidence_tier": "synthetic_fixture",
+  "executive_summary": [
+    "Scenario 'rdma-fallback' evaluated against profile 'cpu-simulation' (requires synthetic_fixture).",
+    "Most likely root cause: RDMA transport fallback to TCP sockets (high severity, high confidence).",
+    "Diagnostic engine produced 3 finding(s); primary: GPU-NET-001.",
+    "Qualification decision: NOT QUALIFIED (FAIL)."
+  ],
+  "configuration": {
+    "Hosts": "sim-node01",
+    "GPUs per node": 8,
+    "GPU model": "NVIDIA H100 80GB HBM3",
+    "Driver / CUDA": "550.90.07 / 12.4",
+    "NCCL": "2.21.5",
+    "RDMA ports": 8,
+    "NCCL ranks / hosts": "16 / 2",
+    "Inter-node transport (from NCCL log)": "SOCKET",
+    "Evidence sources": "inventory, nccl-allreduce.txt, nccl-allreduce-baseline.txt, nccl-debug.log, dcgm x6, ethtool -S delta, training.json, training-baseline.json, inference.json, inference-baseline.json"
+  },
+  "topology": {
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "GPU-a3ba0ba2-441d-24a8-007d-54f7aa8baf06",
+        "memory_total_mib": 81559,
+        "utilization_pct": 41,
+        "temperature_c": 64,
+        "power_w": 120.4,
+        "pci_bus_id": "00000000:18:00.0",
+        "pcie_gen": 5,
+        "pcie_gen_max": 5,
+        "pcie_width": 16,
+        "pcie_width_max": 16,
+        "cpu_affinity": "0-55,112-167",
+        "numa_node": 0,
+        "nearest_nic": "mlx5_0",
+        "nearest_nic_connection": "PIX",
+        "nvlink": {
+          "links": {
+            "0": 26.562,
+            "1": 26.562,
+            "2": 26.562,
+            "3": 26.562,
+            "4": 26.562,
+            "5": 26.562,
+            "6": 26.562,
+            "7": 26.562,
+            "8": 26.562,
+            "9": 26.562,
+            "10": 26.562,
+            "11": 26.562,
+            "12": 26.562,
+            "13": 26.562,
+            "14": 26.562,
+            "15": 26.562,
+            "16": 26.562,
+            "17": 26.562
+          },
+          "active": 18,
+          "inactive": 0
+        },
+        "mig": []
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "GPU-fa45f251-5d2e-9604-bb32-e2eb64ead93d",
+        "memory_total_mib": 81559,
+        "utilization_pct": 41,
+        "temperature_c": 64,
+        "power_w": 120.4,
+        "pci_bus_id": "00000000:2A:00.0",
+        "pcie_gen": 5,
+        "pcie_gen_max": 5,
+        "pcie_width": 16,
+        "pcie_width_max": 16,
+        "cpu_affinity": "0-55,112-167",
+        "numa_node": 0,
+        "nearest_nic": "mlx5_1",
+        "nearest_nic_connection": "PIX",
+        "nvlink": {
+          "links": {
+            "0": 26.562,
+            "1": 26.562,
+            "2": 26.562,
+            "3": 26.562,
+            "4": 26.562,
+            "5": 26.562,
+            "6": 26.562,
+            "7": 26.562,
+            "8": 26.562,
+            "9": 26.562,
+            "10": 26.562,
+            "11": 26.562,
+            "12": 26.562,
+            "13": 26.562,
+            "14": 26.562,
+            "15": 26.562,
+            "16": 26.562,
+            "17": 26.562
+          },
+          "active": 18,
+          "inactive": 0
+        },
+        "mig": []
+      },
+      {
+        "index": 2,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "GPU-195cd724-4b60-90ab-c123-25442f0eb2e8",
+        "memory_total_mib": 81559,
+        "utilization_pct": 41,
+        "temperature_c": 64,
+        "power_w": 120.4,
+        "pci_bus_id": "00000000:3A:00.0",
+        "pcie_gen": 5,
+        "pcie_gen_max": 5,
+        "pcie_width": 16,
+        "pcie_width_max": 16,
+        "cpu_affinity": "0-55,112-167",
+        "numa_node": 0,
+        "nearest_nic": "mlx5_2",
+        "nearest_nic_connection": "PIX",
+        "nvlink": {
+          "links": {
+            "0": 26.562,
+            "1": 26.562,
+            "2": 26.562,
+            "3": 26.562,
+            "4": 26.562,
+            "5": 26.562,
+            "6": 26.562,
+            "7": 26.562,
+            "8": 26.562,
+            "9": 26.562,
+            "10": 26.562,
+            "11": 26.562,
+            "12": 26.562,
+            "13": 26.562,
+            "14": 26.562,
+            "15": 26.562,
+            "16": 26.562,
+            "17": 26.562
+          },
+          "active": 18,
+          "inactive": 0
+        },
+        "mig": []
+      },
+      {
+        "index": 3,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "GPU-35002f14-72f6-0bd9-e542-36364112da85",
+        "memory_total_mib": 81559,
+        "utilization_pct": 41,
+        "temperature_c": 64,
+        "power_w": 120.4,
+        "pci_bus_id": "00000000:5D:00.0",
+        "pcie_gen": 5,
+        "pcie_gen_max": 5,
+        "pcie_width": 16,
+        "pcie_width_max": 16,
+        "cpu_affinity": "0-55,112-167",
+        "numa_node": 0,
+        "nearest_nic": "mlx5_3",
+        "nearest_nic_connection": "PIX",
+        "nvlink": {
+          "links": {
+            "0": 26.562,
+            "1": 26.562,
+            "2": 26.562,
+            "3": 26.562,
+            "4": 26.562,
+            "5": 26.562,
+            "6": 26.562,
+            "7": 26.562,
+            "8": 26.562,
+            "9": 26.562,
+            "10": 26.562,
+            "11": 26.562,
+            "12": 26.562,
+            "13": 26.562,
+            "14": 26.562,
+            "15": 26.562,
+            "16": 26.562,
+            "17": 26.562
+          },
+          "active": 18,
+          "inactive": 0
+        },
+        "mig": []
+      },
+      {
+        "index": 4,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "GPU-4181f1be-2455-6eb3-c41f-33588a28867b",
+        "memory_total_mib": 81559,
+        "utilization_pct": 41,
+        "temperature_c": 64,
+        "power_w": 120.4,
+        "pci_bus_id": "00000000:9A:00.0",
+        "pcie_gen": 5,
+        "pcie_gen_max": 5,
+        "pcie_width": 16,
+        "pcie_width_max": 16,
+        "cpu_affinity": "56-111,168-223",
+        "numa_node": 1,
+        "nearest_nic": "mlx5_4",
+        "nearest_nic_connection": "PIX",
+        "nvlink": {
+          "links": {
+            "0": 26.562,
+            "1": 26.562,
+            "2": 26.562,
+            "3": 26.562,
+            "4": 26.562,
+            "5": 26.562,
+            "6": 26.562,
+            "7": 26.562,
+            "8": 26.562,
+            "9": 26.562,
+            "10": 26.562,
+            "11": 26.562,
+            "12": 26.562,
+            "13": 26.562,
+            "14": 26.562,
+            "15": 26.562,
+            "16": 26.562,
+            "17": 26.562
+          },
+          "active": 18,
+          "inactive": 0
+        },
+        "mig": []
+      },
+      {
+        "index": 5,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "GPU-00a63754-15be-67f4-bac1-e8e22239cc9a",
+        "memory_total_mib": 81559,
+        "utilization_pct": 41,
+        "temperature_c": 64,
+        "power_w": 120.4,
+        "pci_bus_id": "00000000:AB:00.0",
+        "pcie_gen": 5,
+        "pcie_gen_max": 5,
+        "pcie_width": 16,
+        "pcie_width_max": 16,
+        "cpu_affinity": "56-111,168-223",
+        "numa_node": 1,
+        "nearest_nic": "mlx5_5",
+        "nearest_nic_connection": "PIX",
+        "nvlink": {
+          "links": {
+            "0": 26.562,
+            "1": 26.562,
+            "2": 26.562,
+            "3": 26.562,
+            "4": 26.562,
+            "5": 26.562,
+            "6": 26.562,
+            "7": 26.562,
+            "8": 26.562,
+            "9": 26.562,
+            "10": 26.562,
+            "11": 26.562,
+            "12": 26.562,
+            "13": 26.562,
+            "14": 26.562,
+            "15": 26.562,
+            "16": 26.562,
+            "17": 26.562
+          },
+          "active": 18,
+          "inactive": 0
+        },
+        "mig": []
+      },
+      {
+        "index": 6,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "GPU-f8993d0d-a0d0-0154-6d0b-cac86688578a",
+        "memory_total_mib": 81559,
+        "utilization_pct": 41,
+        "temperature_c": 64,
+        "power_w": 120.4,
+        "pci_bus_id": "00000000:BA:00.0",
+        "pcie_gen": 5,
+        "pcie_gen_max": 5,
+        "pcie_width": 16,
+        "pcie_width_max": 16,
+        "cpu_affinity": "56-111,168-223",
+        "numa_node": 1,
+        "nearest_nic": "mlx5_6",
+        "nearest_nic_connection": "PIX",
+        "nvlink": {
+          "links": {
+            "0": 26.562,
+            "1": 26.562,
+            "2": 26.562,
+            "3": 26.562,
+            "4": 26.562,
+            "5": 26.562,
+            "6": 26.562,
+            "7": 26.562,
+            "8": 26.562,
+            "9": 26.562,
+            "10": 26.562,
+            "11": 26.562,
+            "12": 26.562,
+            "13": 26.562,
+            "14": 26.562,
+            "15": 26.562,
+            "16": 26.562,
+            "17": 26.562
+          },
+          "active": 18,
+          "inactive": 0
+        },
+        "mig": []
+      },
+      {
+        "index": 7,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "GPU-994db067-999a-9d43-cd31-ad330bf5d1f8",
+        "memory_total_mib": 81559,
+        "utilization_pct": 41,
+        "temperature_c": 64,
+        "power_w": 120.4,
+        "pci_bus_id": "00000000:DB:00.0",
+        "pcie_gen": 5,
+        "pcie_gen_max": 5,
+        "pcie_width": 16,
+        "pcie_width_max": 16,
+        "cpu_affinity": "56-111,168-223",
+        "numa_node": 1,
+        "nearest_nic": "mlx5_7",
+        "nearest_nic_connection": "PIX",
+        "nvlink": {
+          "links": {
+            "0": 26.562,
+            "1": 26.562,
+            "2": 26.562,
+            "3": 26.562,
+            "4": 26.562,
+            "5": 26.562,
+            "6": 26.562,
+            "7": 26.562,
+            "8": 26.562,
+            "9": 26.562,
+            "10": 26.562,
+            "11": 26.562,
+            "12": 26.562,
+            "13": 26.562,
+            "14": 26.562,
+            "15": 26.562,
+            "16": 26.562,
+            "17": 26.562
+          },
+          "active": 18,
+          "inactive": 0
+        },
+        "mig": []
+      }
+    ],
+    "rdma_ports": [
+      {
+        "device": "mlx5_0",
+        "port": 1,
+        "firmware": "28.39.1002",
+        "ca_type": "MT4129",
+        "state": "Active",
+        "physical_state": "LinkUp",
+        "rate_gbps": 400,
+        "link_layer": "InfiniBand",
+        "healthy": true
+      },
+      {
+        "device": "mlx5_1",
+        "port": 1,
+        "firmware": "28.39.1002",
+        "ca_type": "MT4129",
+        "state": "Active",
+        "physical_state": "LinkUp",
+        "rate_gbps": 400,
+        "link_layer": "InfiniBand",
+        "healthy": true
+      },
+      {
+        "device": "mlx5_2",
+        "port": 1,
+        "firmware": "28.39.1002",
+        "ca_type": "MT4129",
+        "state": "Active",
+        "physical_state": "LinkUp",
+        "rate_gbps": 400,
+        "link_layer": "InfiniBand",
+        "healthy": true
+      },
+      {
+        "device": "mlx5_3",
+        "port": 1,
+        "firmware": "28.39.1002",
+        "ca_type": "MT4129",
+        "state": "Active",
+        "physical_state": "LinkUp",
+        "rate_gbps": 400,
+        "link_layer": "InfiniBand",
+        "healthy": true
+      },
+      {
+        "device": "mlx5_4",
+        "port": 1,
+        "firmware": "28.39.1002",
+        "ca_type": "MT4129",
+        "state": "Active",
+        "physical_state": "LinkUp",
+        "rate_gbps": 400,
+        "link_layer": "InfiniBand",
+        "healthy": true
+      },
+      {
+        "device": "mlx5_5",
+        "port": 1,
+        "firmware": "28.39.1002",
+        "ca_type": "MT4129",
+        "state": "Active",
+        "physical_state": "LinkUp",
+        "rate_gbps": 400,
+        "link_layer": "InfiniBand",
+        "healthy": true
+      },
+      {
+        "device": "mlx5_6",
+        "port": 1,
+        "firmware": "28.39.1002",
+        "ca_type": "MT4129",
+        "state": "Active",
+        "physical_state": "LinkUp",
+        "rate_gbps": 400,
+        "link_layer": "InfiniBand",
+        "healthy": true
+      },
+      {
+        "device": "mlx5_7",
+        "port": 1,
+        "firmware": "28.39.1002",
+        "ca_type": "MT4129",
+        "state": "Active",
+        "physical_state": "LinkUp",
+        "rate_gbps": 400,
+        "link_layer": "InfiniBand",
+        "healthy": true
+      }
+    ]
+  },
+  "methodology": [
+    "Inventory parsed from nvidia-smi (-L, -q, topo -m, nvlink -s), lscpu, numactl, lspci -vv, ibstat, ibv_devinfo, rdma link, lsblk.",
+    "NCCL all_reduce measured with nccl-tests (8 B to 8 GiB, factor 2, 20 iterations, 5 warmup, validation on); bus bandwidth taken at the largest message size.",
+    "Transport determined from NCCL_DEBUG=INFO channel lines, never from configuration.",
+    "DCGM exporter scraped repeatedly during the run; deltas used for ECC/XID.",
+    "Fabric congestion from ethtool -S counter deltas over a fixed interval.",
+    "Diagnosis by deterministic rules; confidence = number of independent corroborating signals."
+  ],
+  "measurements": [
+    {
+      "suite": "nccl all_reduce",
+      "metric": "large_msg_busbw_gbs",
+      "baseline": 362.55,
+      "candidate": 21.5,
+      "unit": "GB/s",
+      "change_pct": -94.07,
+      "tier": "synthetic_fixture"
+    },
+    {
+      "suite": "nccl all_reduce",
+      "metric": "peak_busbw_gbs",
+      "baseline": 364.46,
+      "candidate": 21.52,
+      "unit": "GB/s",
+      "change_pct": -94.1,
+      "tier": "synthetic_fixture"
+    },
+    {
+      "suite": "nccl all_reduce",
+      "metric": "small_msg_latency_us",
+      "baseline": 31.88,
+      "candidate": 87.18,
+      "unit": "us",
+      "change_pct": -173.46,
+      "tier": "synthetic_fixture"
+    },
+    {
+      "suite": "training",
+      "metric": "samples_per_s",
+      "baseline": 1852.0,
+      "candidate": 690.0,
+      "unit": "samples/s",
+      "change_pct": -62.74,
+      "tier": "synthetic_fixture"
+    },
+    {
+      "suite": "inference",
+      "metric": "e2e_p95_ms",
+      "baseline": 2290.0,
+      "candidate": 2310.0,
+      "unit": "ms",
+      "change_pct": -0.87,
+      "tier": "synthetic_fixture"
+    },
+    {
+      "suite": "inference",
+      "metric": "ttft_p95_ms",
+      "baseline": 178.0,
+      "candidate": 182.0,
+      "unit": "ms",
+      "change_pct": -2.25,
+      "tier": "synthetic_fixture"
+    },
+    {
+      "suite": "inference",
+      "metric": "output_tokens_per_s",
+      "baseline": 11300.0,
+      "candidate": 11250.0,
+      "unit": "tokens/s",
+      "change_pct": -0.44,
+      "tier": "synthetic_fixture"
+    },
+    {
+      "suite": "storage",
+      "metric": "write_mib_s",
+      "baseline": null,
+      "candidate": 5200.0,
+      "unit": "MiB/s",
+      "change_pct": null,
+      "tier": "synthetic_fixture"
+    }
+  ],
+  "findings": [
+    {
+      "incident_id": "GPU-NET-001",
+      "rule": "rdma_transport_fallback",
+      "evidence_type": "synthetic_fixture",
+      "severity": "high",
+      "symptom": "NCCL bandwidth regression with socket transport",
+      "candidate_root_cause": "RDMA transport fallback to TCP sockets",
+      "confidence": "high",
+      "evidence": [
+        "NCCL log shows inter-node transport SOCKET (NET/Socket)",
+        "NCCL_IB_DISABLE=1 set by environment (from NCCL INFO log)",
+        "8 RDMA port(s) Active/LinkUp in inventory (mlx5_0, mlx5_1, mlx5_2, mlx5_3) - RDMA was available but unused",
+        "all_reduce large-message busbw 94.1% below baseline",
+        "mean GPU utilization 40.98% (collectives stalling compute)"
+      ],
+      "alternative_explanations": [
+        "No RDMA fabric on this cluster (TCP is then expected, not a fault)",
+        "RDMA device not exposed to the container (missing device plugin / IPC_LOCK)",
+        "NCCL_IB_HCA filter excludes all available HCAs"
+      ],
+      "recommended_validation": [
+        "Confirm RDMA devices are up: `ibv_devinfo`, `rdma link show` (state ACTIVE / PORT_ACTIVE)",
+        "Check NCCL_IB_DISABLE, NCCL_NET and NCCL_IB_HCA in the job environment",
+        "Verify the container exposes /dev/infiniband and has IPC_LOCK (Kubernetes: RDMA device plugin)",
+        "Repeat the NCCL benchmark with NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,NET and confirm 'via NET/IB'"
+      ],
+      "remediation": [
+        "Remove NCCL_IB_DISABLE=1 / NCCL_NET=Socket from the job or image environment",
+        "Request the RDMA resource (e.g. rdma/rdma_shared_device_a) and mount /dev/infiniband",
+        "Set NCCL_IB_HCA to the rail-matched HCAs when auto-selection picks the wrong devices"
+      ],
+      "automatic_remediation": false,
+      "component": "network",
+      "score": 33.0
+    },
+    {
+      "incident_id": "GPU-NET-003",
+      "rule": "collective_latency",
+      "evidence_type": "synthetic_fixture",
+      "severity": "medium",
+      "symptom": "High collective latency",
+      "candidate_root_cause": "Congestion, placement or transport issue on the latency path",
+      "confidence": "high",
+      "evidence": [
+        "small-message all_reduce latency 87.18 us vs baseline 31.88 us (+173.5%)",
+        "150 pause frames in interval",
+        "socket transport in NCCL log"
+      ],
+      "alternative_explanations": [
+        "Different NCCL version/algorithm between runs",
+        "Noisy neighbour job on shared links"
+      ],
+      "recommended_validation": [
+        "Compare small-message latency with a baseline and across node pairs",
+        "Check the NCCL algorithm/protocol selection and channel count in the INFO log"
+      ],
+      "remediation": [
+        "Fix placement so ranks share leaf switches; check for congested uplinks",
+        "Review NCCL_PROTO / NCCL_ALGO overrides left in the environment"
+      ],
+      "automatic_remediation": false,
+      "component": "network",
+      "score": 8.0,
+      "explained_by": [
+        "GPU-NET-001"
+      ]
+    },
+    {
+      "incident_id": "GPU-NET-002",
+      "rule": "busbw_shortfall",
+      "evidence_type": "synthetic_fixture",
+      "severity": "medium",
+      "symptom": "Low NCCL bus bandwidth",
+      "candidate_root_cause": "Network or topology bottleneck (see correlated findings)",
+      "confidence": "medium",
+      "evidence": [
+        "large-message busbw 21.5 GB/s is 6.3% of expected 340.0 GB/s",
+        "busbw regression 94.1% vs baseline"
+      ],
+      "alternative_explanations": [
+        "Expected value set too high for this topology",
+        "Benchmark contention with other jobs"
+      ],
+      "recommended_validation": [
+        "Run per-node-pair ib_write_bw to find slow links",
+        "Compare against expected busbw for the topology and NIC rate"
+      ],
+      "remediation": [
+        "Fix the slowest link/node identified by pairwise tests and re-run the collective"
+      ],
+      "automatic_remediation": false,
+      "component": "network",
+      "score": 7.0,
+      "explained_by": [
+        "GPU-NET-001"
+      ]
+    }
+  ],
+  "recommendations": [
+    "[GPU-NET-001] Remove NCCL_IB_DISABLE=1 / NCCL_NET=Socket from the job or image environment",
+    "[GPU-NET-001] Request the RDMA resource (e.g. rdma/rdma_shared_device_a) and mount /dev/infiniband"
+  ],
+  "cost": {
+    "assumed cost per GPU-hour (USD)": 2.5,
+    "output tokens/s (node)": 11250.0,
+    "tokens per GPU-hour": 5062500,
+    "cost per million output tokens (USD)": 0.4938,
+    "basis": "evidence tier synthetic_fixture; illustrative unless tier is hardware"
+  },
+  "qualification": {
+    "profile": "cpu-simulation",
+    "required_tier": "synthetic_fixture",
+    "overall": "FAIL",
+    "decision": "NOT QUALIFIED",
+    "gates": [
+      {
+        "gate": "nccl_correctness",
+        "status": "PASS",
+        "mandatory": true,
+        "observed": 0,
+        "threshold": 0,
+        "reason": "0 wrong values reported by nccl-tests",
+        "evidence_tier": "synthetic_fixture"
+      },
+      {
+        "gate": "nccl_bandwidth_regression",
+        "status": "FAIL",
+        "mandatory": true,
+        "observed": 94.07,
+        "threshold": 10.0,
+        "reason": "busbw 21.5 vs baseline 362.55 GB/s",
+        "evidence_tier": "synthetic_fixture"
+      },
+      {
+        "gate": "nccl_expected_bandwidth",
+        "status": "NOT RUN",
+        "mandatory": false,
+        "observed": null,
+        "threshold": null,
+        "reason": "profile defines no expected bus bandwidth",
+        "evidence_tier": "synthetic_fixture"
+      },
+      {
+        "gate": "inference_p95_regression",
+        "status": "PASS",
+        "mandatory": true,
+        "observed": 0.87,
+        "threshold": 10.0,
+        "reason": "P95 2310.0 ms vs baseline 2290.0 ms",
+        "evidence_tier": "synthetic_fixture"
+      },
+      {
+        "gate": "training_throughput_regression",
+        "status": "FAIL",
+        "mandatory": true,
+        "observed": 62.74,
+        "threshold": 5.0,
+        "reason": "690.0 vs baseline 1852.0 samples/s",
+        "evidence_tier": "synthetic_fixture"
+      },
+      {
+        "gate": "gpu_allocation",
+        "status": "PASS",
+        "mandatory": true,
+        "observed": 8,
+        "threshold": 8,
+        "reason": "visible GPUs vs requested",
+        "evidence_tier": "synthetic_fixture"
+      },
+      {
+        "gate": "unexpected_oom",
+        "status": "PASS",
+        "mandatory": true,
+        "observed": 0,
+        "threshold": 0,
+        "reason": "OOM events during run",
+        "evidence_tier": "synthetic_fixture"
+      },
+      {
+        "gate": "uncorrectable_ecc",
+        "status": "PASS",
+        "mandatory": true,
+        "observed": 0,
+        "threshold": 0,
+        "reason": "new uncorrectable ECC errors",
+        "evidence_tier": "synthetic_fixture"
+      },
+      {
+        "gate": "checkpoint_integrity",
+        "status": "PASS",
+        "mandatory": true,
+        "observed": 100.0,
+        "threshold": 100.0,
+        "reason": "checkpoint shards verified by sha256",
+        "evidence_tier": "synthetic_fixture"
+      },
+      {
+        "gate": "evidence_completeness",
+        "status": "PASS",
+        "mandatory": true,
+        "observed": 8,
+        "threshold": 8,
+        "reason": "all mandatory metadata present",
+        "evidence_tier": "synthetic_fixture"
+      }
+    ],
+    "generated": "2026-12-09T01:45:56+00:00",
+    "notes": [
+      "Thresholds are project acceptance criteria, not NVIDIA certification standards.",
+      "Skipped or not-run gates do not count as passed."
+    ]
+  },
+  "limitations": [
+    "All numbers in this report come from synthetic fixtures. They demonstrate the analysis workflow and are not GPU, NCCL or fabric measurements.",
+    "Gate 'nccl_bandwidth_regression' FAIL: busbw 21.5 vs baseline 362.55 GB/s",
+    "Gate 'nccl_expected_bandwidth' NOT RUN: profile defines no expected bus bandwidth",
+    "Gate 'training_throughput_regression' FAIL: 690.0 vs baseline 1852.0 samples/s"
+  ],
+  "provenance": {
+    "timestamp": "2026-12-09T01:45:56+00:00",
+    "hostname": "local-dev-host",
+    "git_commit": "uncommitted",
+    "git_dirty": true,
+    "tool_versions": {
+      "gpu_performance_lab": "0.1.0",
+      "torch": "2.14.1+cpu"
+    },
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "generated": "2026-12-09T01:45:56+00:00"
+}

@@ -1,0 +1,2 @@
+1003|inference|RUNNING|45:10|1|sim-node03|gres/gpu:1
+1004|nccl-benchmark|PENDING|0:00|2|(Resources)|gres/gpu:8

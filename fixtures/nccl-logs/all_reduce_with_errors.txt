@@ -1,0 +1,10 @@
+# SYNTHETIC FIXTURE - correctness errors at the largest size
+# nThread 1 nGpus 8 minBytes 1048576 maxBytes 8388608 step: 2(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#  Rank  0 Group  0 Pid  3333 on     node07 device  0 [0x18] NVIDIA H100 80GB HBM3
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+     1048576        262144     float     sum      -1    36.10   29.05   50.83      0    35.80   29.29   51.26      0
+     2097152        524288     float     sum      -1    44.20   47.45   83.03      0    43.90   47.77   83.60      0
+     4194304       1048576     float     sum      -1    58.90   71.21  124.62      0    58.40   71.82  125.69      0
+     8388608       2097152     float     sum      -1    86.40   97.09  169.91     12    85.90   97.66  170.90      9
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 107.4825

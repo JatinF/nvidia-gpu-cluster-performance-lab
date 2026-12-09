@@ -1,0 +1,25 @@
+# NVIDIA Network Operator NicClusterPolicy (RDMA shared device plugin + secondary network).
+# Field names follow the Network Operator documentation; validate against your installed version.
+apiVersion: mellanox.com/v1alpha1
+kind: NicClusterPolicy
+metadata:
+  name: nic-cluster-policy
+spec:
+  ofedDriver:
+    image: doca-driver
+    repository: nvcr.io/nvidia/mellanox
+    version: REPLACE_WITH_VALIDATED_VERSION
+  rdmaSharedDevicePlugin:
+    image: k8s-rdma-shared-dev-plugin
+    repository: ghcr.io/mellanox
+    version: REPLACE_WITH_VALIDATED_VERSION
+    config: |
+      {
+        "configList": [
+          {
+            "resourceName": "rdma_shared_device_a",
+            "rdmaHcaMax": 63,
+            "selectors": { "vendors": ["15b3"], "deviceIDs": ["1021"] }
+          }
+        ]
+      }

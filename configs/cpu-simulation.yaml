@@ -1,0 +1,10 @@
+description: CPU-only simulation. Exercises parsers, rules, gates and reports on synthetic fixtures and CPU workloads.
+required_tier: synthetic_fixture
+suites: [discovery, simulation, training, storage]
+hardware:
+  verified: true   # the "hardware" here is any CPU host; nothing GPU-specific is claimed
+thresholds:
+  nccl_bw_regression_pct: 10
+  inference_p95_regression_pct: 10
+  training_throughput_regression_pct: 5
+cost_per_gpu_hour_usd: 2.50   # illustrative planning value for cost-model demos only

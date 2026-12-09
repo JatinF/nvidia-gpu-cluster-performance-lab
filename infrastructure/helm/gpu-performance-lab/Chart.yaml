@@ -1,0 +1,6 @@
+apiVersion: v2
+name: gpu-performance-lab
+description: Benchmark jobs and API for the GPU Cluster Performance Lab (independent project)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

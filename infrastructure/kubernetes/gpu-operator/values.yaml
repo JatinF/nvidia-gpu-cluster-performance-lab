@@ -1,0 +1,26 @@
+# NVIDIA GPU Operator Helm values (helm repo add nvidia https://helm.ngc.nvidia.com/nvidia)
+#   helm install gpu-operator nvidia/gpu-operator -n gpu-operator --create-namespace -f values.yaml
+# Validate every key against the GPU Operator release you deploy; pin the chart version.
+driver:
+  enabled: true
+  rdma:
+    enabled: true          # loads nvidia-peermem for GPUDirect RDMA (requires Network Operator / MOFED)
+    useHostMofed: false
+toolkit:
+  enabled: true
+devicePlugin:
+  enabled: true
+dcgmExporter:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+  config:
+    name: dcgm-counters     # ConfigMap from monitoring/dcgm/dcgm-counters.csv
+gfd:
+  enabled: true             # GPU Feature Discovery labels (nvidia.com/gpu.product, gpu.memory, ...)
+migManager:
+  enabled: true
+mig:
+  strategy: single
+nodeStatusExporter:
+  enabled: true

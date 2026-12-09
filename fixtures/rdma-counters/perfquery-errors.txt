@@ -1,0 +1,9 @@
+# Port counters: Lid 1 port 1 (CapMask: 0x5A00)
+SymbolErrorCounter:..............5821
+LinkErrorRecoveryCounter:........12
+LinkDownedCounter:...............0
+PortRcvErrors:...................340
+PortRcvRemotePhysicalErrors:.....0
+PortXmitDiscards:................0
+PortXmitData:....................81239123771
+PortRcvData:.....................81239123771

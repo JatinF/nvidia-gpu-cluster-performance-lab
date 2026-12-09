@@ -1,0 +1,216 @@
+{
+  "dataloader-bottleneck": {
+    "findings": [
+      [
+        "GPU-UTIL-001",
+        "medium",
+        "high"
+      ]
+    ],
+    "primary": "GPU-UTIL-001"
+  },
+  "ecc-uncorrectable": {
+    "findings": [
+      [
+        "GPU-HW-001",
+        "critical",
+        "medium"
+      ],
+      [
+        "GPU-HW-002",
+        "critical",
+        "low"
+      ]
+    ],
+    "primary": "GPU-HW-001"
+  },
+  "gdr-disabled": {
+    "findings": [
+      [
+        "GPU-NET-006",
+        "medium",
+        "high"
+      ],
+      [
+        "GPU-NET-002",
+        "medium",
+        "medium"
+      ]
+    ],
+    "primary": "GPU-NET-006"
+  },
+  "gpu-nic-numa-mismatch": {
+    "findings": [
+      [
+        "GPU-TOPO-001",
+        "medium",
+        "high"
+      ],
+      [
+        "GPU-NET-002",
+        "medium",
+        "medium"
+      ]
+    ],
+    "primary": "GPU-TOPO-001"
+  },
+  "healthy-baseline": {
+    "findings": [],
+    "primary": null
+  },
+  "ib-link-degraded": {
+    "findings": [
+      [
+        "GPU-NET-005",
+        "high",
+        "high"
+      ],
+      [
+        "GPU-NET-002",
+        "medium",
+        "medium"
+      ]
+    ],
+    "primary": "GPU-NET-005"
+  },
+  "inference-kv-saturation": {
+    "findings": [
+      [
+        "GPU-INF-001",
+        "medium",
+        "high"
+      ],
+      [
+        "GPU-MEM-001",
+        "medium",
+        "medium"
+      ]
+    ],
+    "primary": "GPU-INF-001"
+  },
+  "nvlink-down": {
+    "findings": [
+      [
+        "GPU-NVL-001",
+        "high",
+        "high"
+      ],
+      [
+        "GPU-NET-002",
+        "medium",
+        "medium"
+      ]
+    ],
+    "primary": "GPU-NVL-001"
+  },
+  "pcie-downtrained": {
+    "findings": [
+      [
+        "GPU-PCIE-001",
+        "high",
+        "high"
+      ],
+      [
+        "GPU-NET-002",
+        "medium",
+        "low"
+      ]
+    ],
+    "primary": "GPU-PCIE-001"
+  },
+  "rdma-fallback": {
+    "findings": [
+      [
+        "GPU-NET-001",
+        "high",
+        "high"
+      ],
+      [
+        "GPU-NET-003",
+        "medium",
+        "high"
+      ],
+      [
+        "GPU-NET-002",
+        "medium",
+        "medium"
+      ]
+    ],
+    "primary": "GPU-NET-001"
+  },
+  "roce-pfc-storm": {
+    "findings": [
+      [
+        "GPU-NET-004",
+        "high",
+        "high"
+      ],
+      [
+        "GPU-NET-003",
+        "medium",
+        "medium"
+      ],
+      [
+        "GPU-NET-002",
+        "medium",
+        "medium"
+      ]
+    ],
+    "primary": "GPU-NET-004"
+  },
+  "slow-checkpoint": {
+    "findings": [
+      [
+        "GPU-STOR-001",
+        "medium",
+        "high"
+      ]
+    ],
+    "primary": "GPU-STOR-001"
+  },
+  "straggler-gpu": {
+    "findings": [
+      [
+        "GPU-UTIL-002",
+        "medium",
+        "high"
+      ]
+    ],
+    "primary": "GPU-UTIL-002"
+  },
+  "thermal-throttle": {
+    "findings": [
+      [
+        "GPU-THERM-001",
+        "high",
+        "high"
+      ]
+    ],
+    "primary": "GPU-THERM-001"
+  },
+  "training-oom": {
+    "findings": [
+      [
+        "GPU-MEM-001",
+        "high",
+        "medium"
+      ]
+    ],
+    "primary": "GPU-MEM-001"
+  },
+  "xid-errors": {
+    "findings": [
+      [
+        "GPU-HW-001",
+        "critical",
+        "low"
+      ],
+      [
+        "GPU-UTIL-002",
+        "medium",
+        "low"
+      ]
+    ],
+    "primary": "GPU-HW-001"
+  }
+}

@@ -1,0 +1,36 @@
+groups:
+  - name: gpu-health
+    rules:
+      - alert: GPUXidError
+        expr: DCGM_FI_DEV_XID_ERRORS > 0
+        for: 0m
+        labels: {severity: critical}
+        annotations:
+          summary: "XID {{ $value }} on {{ $labels.Hostname }} GPU {{ $labels.gpu }}"
+          runbook: docs/troubleshooting/xid-errors.md
+      - alert: GPUUncorrectableECC
+        expr: increase(DCGM_FI_DEV_ECC_DBE_VOL_TOTAL[10m]) > 0
+        labels: {severity: critical}
+        annotations: {summary: "New uncorrectable ECC errors on {{ $labels.Hostname }} GPU {{ $labels.gpu }}"}
+      - alert: GPUThermalSlowdown
+        # bit 0x20 = SW thermal slowdown, 0x40 = HW thermal slowdown: (mask mod 128) >= 32 means either is set
+        expr: DCGM_FI_DEV_CLOCKS_EVENT_REASONS % 128 >= 32
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Thermal slowdown on {{ $labels.Hostname }} GPU {{ $labels.gpu }}"
+          runbook: docs/troubleshooting/thermal-throttling.md
+      - alert: GPUHighTemperature
+        expr: DCGM_FI_DEV_GPU_TEMP > 85
+        for: 5m
+        labels: {severity: warning}
+      - alert: GPUUtilizationImbalance
+        expr: (max by (Hostname) (avg_over_time(DCGM_FI_DEV_GPU_UTIL[10m])) - min by (Hostname) (avg_over_time(DCGM_FI_DEV_GPU_UTIL[10m]))) > 25
+        for: 10m
+        labels: {severity: info}
+        annotations: {summary: "Possible straggler on {{ $labels.Hostname }}"}
+      - alert: GPUIdleWhileAllocated
+        expr: avg_over_time(DCGM_FI_DEV_GPU_UTIL[15m]) < 10 and on(Hostname, gpu) DCGM_FI_DEV_FB_USED > 1024
+        for: 15m
+        labels: {severity: info}
+        annotations: {summary: "GPU holds memory but is idle (data pipeline or hung job?)"}

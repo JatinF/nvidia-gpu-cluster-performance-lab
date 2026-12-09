@@ -1,0 +1,187 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "metadata": {
+        "name": "gpu-a1",
+        "labels": {
+          "nvidia.com/gpu.product": "NVIDIA-H100-80GB-HBM3",
+          "nvidia.com/gpu.memory": "81559",
+          "nvidia.com/mig.strategy": "none",
+          "nvidia.com/cuda.driver.major": "550",
+          "gpulab/rack": "r1"
+        }
+      },
+      "spec": {
+        "taints": [
+          {
+            "key": "nvidia.com/gpu",
+            "effect": "NoSchedule"
+          }
+        ]
+      },
+      "status": {
+        "capacity": {
+          "nvidia.com/gpu": "8"
+        },
+        "allocatable": {
+          "nvidia.com/gpu": "8",
+          "cpu": "224",
+          "rdma/rdma_shared_device_a": "1k"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "gpu-a2",
+        "labels": {
+          "nvidia.com/gpu.product": "NVIDIA-H100-80GB-HBM3",
+          "nvidia.com/gpu.memory": "81559",
+          "nvidia.com/mig.strategy": "none",
+          "nvidia.com/cuda.driver.major": "550",
+          "gpulab/rack": "r1"
+        }
+      },
+      "spec": {
+        "taints": [
+          {
+            "key": "nvidia.com/gpu",
+            "effect": "NoSchedule"
+          }
+        ]
+      },
+      "status": {
+        "capacity": {
+          "nvidia.com/gpu": "8"
+        },
+        "allocatable": {
+          "nvidia.com/gpu": "8",
+          "cpu": "224",
+          "rdma/rdma_shared_device_a": "1k"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "gpu-b1",
+        "labels": {
+          "nvidia.com/gpu.product": "NVIDIA-H100-80GB-HBM3",
+          "nvidia.com/gpu.memory": "81559",
+          "nvidia.com/mig.strategy": "none",
+          "nvidia.com/cuda.driver.major": "550",
+          "gpulab/rack": "r2"
+        }
+      },
+      "spec": {
+        "taints": [
+          {
+            "key": "nvidia.com/gpu",
+            "effect": "NoSchedule"
+          }
+        ]
+      },
+      "status": {
+        "capacity": {
+          "nvidia.com/gpu": "8"
+        },
+        "allocatable": {
+          "nvidia.com/gpu": "8",
+          "cpu": "224",
+          "rdma/rdma_shared_device_a": "1k"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "gpu-b2",
+        "labels": {
+          "nvidia.com/gpu.product": "NVIDIA-H100-80GB-HBM3",
+          "nvidia.com/gpu.memory": "81559",
+          "nvidia.com/mig.strategy": "none",
+          "nvidia.com/cuda.driver.major": "550",
+          "gpulab/rack": "r2"
+        }
+      },
+      "spec": {
+        "taints": [
+          {
+            "key": "nvidia.com/gpu",
+            "effect": "NoSchedule"
+          }
+        ]
+      },
+      "status": {
+        "capacity": {
+          "nvidia.com/gpu": "8"
+        },
+        "allocatable": {
+          "nvidia.com/gpu": "8",
+          "cpu": "224",
+          "rdma/rdma_shared_device_a": "1k"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "False"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "gpu-mig",
+        "labels": {
+          "nvidia.com/gpu.product": "NVIDIA-H100-80GB-HBM3",
+          "nvidia.com/gpu.memory": "81559",
+          "nvidia.com/mig.strategy": "single",
+          "nvidia.com/cuda.driver.major": "550",
+          "gpulab/rack": "r3"
+        }
+      },
+      "spec": {
+        "taints": [
+          {
+            "key": "nvidia.com/gpu",
+            "effect": "NoSchedule"
+          }
+        ]
+      },
+      "status": {
+        "capacity": {
+          "nvidia.com/gpu": "0"
+        },
+        "allocatable": {
+          "nvidia.com/gpu": "0",
+          "cpu": "224",
+          "rdma/rdma_shared_device_a": "1k",
+          "nvidia.com/mig-1g.10gb": "7"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    }
+  ]
+}

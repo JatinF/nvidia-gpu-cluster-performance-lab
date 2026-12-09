@@ -1,0 +1,125 @@
+[
+  {
+    "run_id": "e280baf46b0e",
+    "suite": "storage",
+    "name": "checkpoint",
+    "status": "PASS",
+    "tier": "cpu_measurement",
+    "reason": "",
+    "metrics": {
+      "bytes": 268435456,
+      "shards": 4,
+      "write_s": 0.2647,
+      "read_s": 0.2824,
+      "write_mib_s": 967.2,
+      "read_mib_s": 906.6,
+      "integrity_pct": 100.0,
+      "fsync": true,
+      "note": "read path likely served from page cache; use fio --direct=1 for device bandwidth"
+    },
+    "units": {
+      "bw": "MiB/s",
+      "time": "s"
+    },
+    "repetitions": 1,
+    "config": {},
+    "commands": [],
+    "raw_log": null,
+    "provenance": {
+      "timestamp": "2026-12-09T01:46:14+00:00",
+      "hostname": "local-dev-host",
+      "git_commit": "uncommitted",
+      "git_dirty": true,
+      "tool_versions": {
+        "gpu_performance_lab": "0.1.0",
+        "torch": "2.14.1+cpu"
+      },
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  },
+  {
+    "run_id": "e280baf46b0e",
+    "suite": "storage",
+    "name": "dataloader",
+    "status": "PASS",
+    "tier": "cpu_measurement",
+    "reason": "",
+    "metrics": {
+      "samples": 2048,
+      "seconds": 0.0205,
+      "samples_per_s": 99682.7,
+      "mib_per_s": 6230.2,
+      "workers": 0
+    },
+    "units": {},
+    "repetitions": 0,
+    "config": {},
+    "commands": [],
+    "raw_log": null,
+    "provenance": {
+      "timestamp": "2026-12-09T01:46:14+00:00",
+      "hostname": "local-dev-host",
+      "git_commit": "uncommitted",
+      "git_dirty": true,
+      "tool_versions": {
+        "gpu_performance_lab": "0.1.0",
+        "torch": "2.14.1+cpu"
+      },
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  },
+  {
+    "run_id": "e280baf46b0e",
+    "suite": "storage",
+    "name": "fio",
+    "status": "SKIPPED",
+    "tier": "cpu_measurement",
+    "reason": "fio not installed",
+    "metrics": {},
+    "units": {},
+    "repetitions": 0,
+    "config": {},
+    "commands": [],
+    "raw_log": null,
+    "provenance": {
+      "timestamp": "2026-12-09T01:46:14+00:00",
+      "hostname": "local-dev-host",
+      "git_commit": "uncommitted",
+      "git_dirty": true,
+      "tool_versions": {
+        "gpu_performance_lab": "0.1.0",
+        "torch": "2.14.1+cpu"
+      },
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  },
+  {
+    "run_id": "e280baf46b0e",
+    "suite": "storage",
+    "name": "gds",
+    "status": "SKIPPED",
+    "tier": "cpu_measurement",
+    "reason": "GPUDirect Storage tools (gdsio) not installed",
+    "metrics": {},
+    "units": {},
+    "repetitions": 0,
+    "config": {},
+    "commands": [],
+    "raw_log": null,
+    "provenance": {
+      "timestamp": "2026-12-09T01:46:14+00:00",
+      "hostname": "local-dev-host",
+      "git_commit": "uncommitted",
+      "git_dirty": true,
+      "tool_versions": {
+        "gpu_performance_lab": "0.1.0",
+        "torch": "2.14.1+cpu"
+      },
+      "python_version": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  }
+]

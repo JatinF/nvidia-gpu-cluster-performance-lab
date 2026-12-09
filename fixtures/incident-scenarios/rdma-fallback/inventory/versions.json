@@ -1,0 +1,6 @@
+{
+  "nccl": "2.21.5",
+  "kernel": "5.15.0-122-generic",
+  "container_runtime": "containerd 1.7.22",
+  "synthetic": true
+}

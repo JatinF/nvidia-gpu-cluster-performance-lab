@@ -1,0 +1,3 @@
+# /etc/slurm/gres.conf - let Slurm discover GPUs and CPU affinity via NVML.
+AutoDetect=nvml
+NodeName=gpu[001-016] Name=gpu Type=h100 Count=8

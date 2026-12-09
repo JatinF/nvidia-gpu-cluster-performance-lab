@@ -1,0 +1,20 @@
+description: >-
+  HGX/DGX H100 8-GPU reference profile (NVLink 4 + NVSwitch, 8x 400G ConnectX-7 InfiniBand).
+  UNVERIFIED - expected values are planning numbers to be replaced with measured baselines.
+required_tier: multi_node_rdma
+suites: [discovery, nccl, nccl_multinode, rdma, training_gpu, inference, dcgm, nsight, gds]
+required_capabilities: [nvidia_driver, rdma_core, perftest, mpi, dcgm, "gpu>=8", "nodes>=2"]
+hardware:
+  gpu_model: NVIDIA H100 80GB HBM3
+  gpus_per_node: 8
+  nodes: 2
+  expected_intra_node_busbw_gbs: 360   # planning value; replace with measured single-node baseline
+  expected_inter_node_busbw_gbs: 340   # planning value; replace with measured multi-node baseline
+  nic_rate_gbps: 400
+  fabric: infiniband
+  pcie_gen: 5
+  nvlink: true
+  verified: false
+thresholds:
+  max_gpu_temp_c: 85
+cost_per_gpu_hour_usd: 2.50   # illustrative; use the customer's actual rate

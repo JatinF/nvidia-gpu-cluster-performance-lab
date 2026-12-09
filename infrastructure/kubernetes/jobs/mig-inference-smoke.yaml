@@ -1,0 +1,15 @@
+# Requests one MIG slice (mixed/single strategy resource names come from the GPU Operator).
+apiVersion: batch/v1
+kind: Job
+metadata: {name: gpulab-mig-smoke, namespace: gpulab}
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: smoke
+          image: ghcr.io/example/gpu-performance-lab@sha256:REPLACE_WITH_VALIDATED_DIGEST
+          args: ["discover", "-o", "/tmp/inventory.json"]
+          resources:
+            limits: {nvidia.com/mig-1g.10gb: 1}

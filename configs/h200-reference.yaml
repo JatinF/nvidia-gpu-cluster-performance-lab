@@ -1,0 +1,17 @@
+description: >-
+  HGX H200 8-GPU reference profile (141 GB HBM3e, NVLink 4 + NVSwitch). UNVERIFIED planning profile.
+required_tier: multi_node_rdma
+suites: [discovery, nccl, nccl_multinode, rdma, training_gpu, inference, dcgm]
+required_capabilities: [nvidia_driver, rdma_core, perftest, mpi, dcgm, "gpu>=8", "nodes>=2"]
+hardware:
+  gpu_model: NVIDIA H200
+  gpus_per_node: 8
+  nodes: 2
+  expected_intra_node_busbw_gbs: 360   # planning value
+  expected_inter_node_busbw_gbs: 340   # planning value
+  nic_rate_gbps: 400
+  fabric: infiniband
+  pcie_gen: 5
+  nvlink: true
+  verified: false
+cost_per_gpu_hour_usd: 3.50   # illustrative

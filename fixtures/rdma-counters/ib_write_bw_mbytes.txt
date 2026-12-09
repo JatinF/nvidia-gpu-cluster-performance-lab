@@ -1,0 +1,10 @@
+# SYNTHETIC FIXTURE - ib_write_bw without --report_gbits (MB/sec), RoCE link
+---------------------------------------------------------------------------------------
+                    RDMA_Write BW Test
+ Dual-port       : OFF		Device         : mlx5_2
+ Link type       : Ethernet
+ GID index       : 3
+---------------------------------------------------------------------------------------
+ #bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
+ 65536      5000             23104.55            23011.08  		   0.368177
+---------------------------------------------------------------------------------------

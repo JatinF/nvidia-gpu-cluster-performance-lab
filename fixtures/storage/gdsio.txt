@@ -1,0 +1,3 @@
+# SYNTHETIC FIXTURE - gdsio output layout
+IoType: READ XferType: GPUD Threads: 8 DataSetSize: 8388608/8388608(KiB) IOSize: 1024(KiB) Throughput: 24.812345 GiB/sec, Avg_Latency: 314.501234 usecs ops: 8192 total_time 0.322412 secs
+IoType: READ XferType: CPUONLY Threads: 8 DataSetSize: 8388608/8388608(KiB) IOSize: 1024(KiB) Throughput: 11.020111 GiB/sec, Avg_Latency: 708.993212 usecs ops: 8192 total_time 0.725912 secs

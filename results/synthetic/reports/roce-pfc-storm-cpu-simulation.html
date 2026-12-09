@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Cluster Performance &amp; Qualification Report: roce-pfc-storm</title>
+<style>
+  :root { --fg:#1d2430; --muted:#5b6472; --line:#d9dee5; --bg:#ffffff; --panel:#f6f8fa;
+          --pass:#1a7f37; --fail:#cf222e; --skip:#9a6700; --nr:#57606a; --accent:#2f6f3e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e6edf3; --muted:#9da7b3; --line:#30363d; --bg:#0d1117; --panel:#161b22;
+            --pass:#3fb950; --fail:#f85149; --skip:#d29922; --nr:#8b949e; --accent:#56d364; }
+  }
+  body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg);
+         max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 19px; margin-top: 36px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  .meta { color: var(--muted); }
+  .banner { border: 1px solid var(--skip); background: color-mix(in srgb, var(--skip) 10%, transparent); padding: 10px 14px; border-radius: 6px; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--panel); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; }
+  .PASS { color: var(--pass); } .FAIL { color: var(--fail); } .SKIPPED { color: var(--skip); } .NOT\ RUN, .NOTRUN { color: var(--nr); }
+  .decision { font-size: 18px; font-weight: 700; }
+  .finding { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 12px 0; background: var(--panel); }
+  .finding.symptom { opacity: .8; }
+  ul { padding-left: 20px; } footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>GPU Cluster Performance &amp; Qualification Report: roce-pfc-storm</h1>
+<div class="meta">Reference evaluation · profile <b>cpu-simulation</b> · evidence tier <b>synthetic_fixture</b> · generated 2026-12-09T01:42:12+00:00 · commit uncommitted</div>
+<div class="banner"><b>Evidence notice.</b> All numbers in this report come from synthetic fixtures. They demonstrate the analysis workflow and are not GPU, NCCL or fabric measurements.</div>
+
+<h2>1. Executive summary</h2>
+<p class="decision">Decision: <span class="FAIL">NOT QUALIFIED</span></p>
+<ul><li>Scenario &#39;roce-pfc-storm&#39; evaluated against profile &#39;cpu-simulation&#39; (requires synthetic_fixture).</li><li>Most likely root cause: RoCE congestion / flow-control misconfiguration (high severity, high confidence).</li><li>Diagnostic engine produced 3 finding(s); primary: GPU-NET-004.</li><li>Qualification decision: NOT QUALIFIED (FAIL).</li></ul>
+
+<h2>2. Tested configuration</h2>
+<table><tbody><tr><th>Hosts</th><td>sim-node01</td></tr><tr><th>GPUs per node</th><td>8</td></tr><tr><th>GPU model</th><td>NVIDIA H100 80GB HBM3</td></tr><tr><th>Driver / CUDA</th><td>550.90.07 / 12.4</td></tr><tr><th>NCCL</th><td>2.21.5</td></tr><tr><th>RDMA ports</th><td>8</td></tr><tr><th>NCCL ranks / hosts</th><td>16 / 2</td></tr><tr><th>Inter-node transport (from NCCL log)</th><td>IB_GDRDMA</td></tr><tr><th>Evidence sources</th><td>inventory, nccl-allreduce.txt, nccl-allreduce-baseline.txt, nccl-debug.log, dcgm x6, ethtool -S delta, training.json, training-baseline.json, inference.json, inference-baseline.json</td></tr></tbody></table>
+
+<h2>3. GPU and fabric topology</h2>
+<table><thead><tr><th>GPU</th><th>Model</th><th>NUMA</th><th>Nearest NIC</th><th>Path</th><th>PCIe</th><th>NVLink active</th></tr></thead><tbody>
+<tr><td>0</td><td>NVIDIA H100 80GB HBM3</td><td>0</td><td>mlx5_0</td><td>PIX</td><td>Gen5 x16</td><td class="num">18</td></tr><tr><td>1</td><td>NVIDIA H100 80GB HBM3</td><td>0</td><td>mlx5_1</td><td>PIX</td><td>Gen5 x16</td><td class="num">18</td></tr><tr><td>2</td><td>NVIDIA H100 80GB HBM3</td><td>0</td><td>mlx5_2</td><td>PIX</td><td>Gen5 x16</td><td class="num">18</td></tr><tr><td>3</td><td>NVIDIA H100 80GB HBM3</td><td>0</td><td>mlx5_3</td><td>PIX</td><td>Gen5 x16</td><td class="num">18</td></tr><tr><td>4</td><td>NVIDIA H100 80GB HBM3</td><td>1</td><td>mlx5_4</td><td>PIX</td><td>Gen5 x16</td><td class="num">18</td></tr><tr><td>5</td><td>NVIDIA H100 80GB HBM3</td><td>1</td><td>mlx5_5</td><td>PIX</td><td>Gen5 x16</td><td class="num">18</td></tr><tr><td>6</td><td>NVIDIA H100 80GB HBM3</td><td>1</td><td>mlx5_6</td><td>PIX</td><td>Gen5 x16</td><td class="num">18</td></tr><tr><td>7</td><td>NVIDIA H100 80GB HBM3</td><td>1</td><td>mlx5_7</td><td>PIX</td><td>Gen5 x16</td><td class="num">18</td></tr></tbody></table>
+<table><thead><tr><th>RDMA device</th><th>State</th><th>Rate (Gb/s)</th><th>Link layer</th></tr></thead><tbody>
+<tr><td>mlx5_0/1</td><td>Active / LinkUp</td><td class="num">400</td><td>Ethernet</td></tr><tr><td>mlx5_1/1</td><td>Active / LinkUp</td><td class="num">400</td><td>Ethernet</td></tr><tr><td>mlx5_2/1</td><td>Active / LinkUp</td><td class="num">400</td><td>Ethernet</td></tr><tr><td>mlx5_3/1</td><td>Active / LinkUp</td><td class="num">400</td><td>Ethernet</td></tr><tr><td>mlx5_4/1</td><td>Active / LinkUp</td><td class="num">400</td><td>Ethernet</td></tr><tr><td>mlx5_5/1</td><td>Active / LinkUp</td><td class="num">400</td><td>Ethernet</td></tr><tr><td>mlx5_6/1</td><td>Active / LinkUp</td><td class="num">400</td><td>Ethernet</td></tr><tr><td>mlx5_7/1</td><td>Active / LinkUp</td><td class="num">400</td><td>Ethernet</td></tr></tbody></table>
+
+<h2>4. Methodology</h2>
+<ul><li>Inventory parsed from nvidia-smi (-L, -q, topo -m, nvlink -s), lscpu, numactl, lspci -vv, ibstat, ibv_devinfo, rdma link, lsblk.</li><li>NCCL all_reduce measured with nccl-tests (8 B to 8 GiB, factor 2, 20 iterations, 5 warmup, validation on); bus bandwidth taken at the largest message size.</li><li>Transport determined from NCCL_DEBUG=INFO channel lines, never from configuration.</li><li>DCGM exporter scraped repeatedly during the run; deltas used for ECC/XID.</li><li>Fabric congestion from ethtool -S counter deltas over a fixed interval.</li><li>Diagnosis by deterministic rules; confidence = number of independent corroborating signals.</li></ul>
+
+<h2>5. Baseline vs candidate measurements</h2>
+<table><thead><tr><th>Suite</th><th>Metric</th><th>Baseline</th><th>Candidate</th><th>Unit</th><th>Change %</th><th>Tier</th></tr></thead><tbody>
+<tr><td>nccl all_reduce</td><td>large_msg_busbw_gbs</td><td class="num">362.55</td><td class="num">241.39</td><td>GB/s</td><td class="num">-33.42</td><td>synthetic_fixture</td></tr><tr><td>nccl all_reduce</td><td>peak_busbw_gbs</td><td class="num">364.46</td><td class="num">241.39</td><td>GB/s</td><td class="num">-33.77</td><td>synthetic_fixture</td></tr><tr><td>nccl all_reduce</td><td>small_msg_latency_us</td><td class="num">31.88</td><td class="num">60.46</td><td>us</td><td class="num">-89.65</td><td>synthetic_fixture</td></tr><tr><td>training</td><td>samples_per_s</td><td class="num">1852.0</td><td class="num">1840.0</td><td>samples/s</td><td class="num">-0.65</td><td>synthetic_fixture</td></tr><tr><td>inference</td><td>e2e_p95_ms</td><td class="num">2290.0</td><td class="num">2310.0</td><td>ms</td><td class="num">-0.87</td><td>synthetic_fixture</td></tr><tr><td>inference</td><td>ttft_p95_ms</td><td class="num">178.0</td><td class="num">182.0</td><td>ms</td><td class="num">-2.25</td><td>synthetic_fixture</td></tr><tr><td>inference</td><td>output_tokens_per_s</td><td class="num">11300.0</td><td class="num">11250.0</td><td>tokens/s</td><td class="num">-0.44</td><td>synthetic_fixture</td></tr><tr><td>storage</td><td>write_mib_s</td><td class="num">None</td><td class="num">5200.0</td><td>MiB/s</td><td class="num">None</td><td>synthetic_fixture</td></tr></tbody></table>
+
+<h2>6. Bottleneck analysis</h2>
+<div class="finding">
+  <h3>GPU-NET-004: RoCE congestion / flow-control misconfiguration</h3>
+  <div class="meta">High PFC pause counters · severity high · confidence high · evidence synthetic_fixture</div>
+  <ul><li>PFC pause rate 50000.0/s over 60.0s (top: rx_prio3_pause, tx_prio3_pause, rx_pause_ctrl_phy)</li><li>190000 ECN/CNP events in interval</li><li>1310 drops/discards despite PFC (lossless violation)</li><li>2250 RDMA retransmission/out-of-sequence events</li><li>small-message collective latency +89.6% vs baseline</li></ul>
+  <b>Validate</b><ol><li>Collect PFC pause and ECN/CNP counters per priority on hosts and switch ports</li><li>Verify DSCP/priority mapping and that RoCE traffic uses the lossless priority</li><li>Check switch buffer and ECN thresholds for the RoCE traffic class</li></ol>
+  <b>Alternatives considered:</b> Single slow receiver (host-side back-pressure) rather than fabric congestion; Incast from collective algorithm choice<br>
+  <b>Automatic remediation:</b> no, operator approval required
+</div>
+<div class="finding symptom">
+  <h3>GPU-NET-003: Congestion, placement or transport issue on the latency path</h3>
+  <div class="meta">High collective latency · severity medium · confidence medium · evidence synthetic_fixture · symptom explained by GPU-NET-004</div>
+  <ul><li>small-message all_reduce latency 60.46 us vs baseline 31.88 us (+89.6%)</li><li>3000000 pause frames in interval</li></ul>
+  <b>Validate</b><ol><li>Compare small-message latency with a baseline and across node pairs</li><li>Check the NCCL algorithm/protocol selection and channel count in the INFO log</li></ol>
+  <b>Alternatives considered:</b> Different NCCL version/algorithm between runs; Noisy neighbour job on shared links<br>
+  <b>Automatic remediation:</b> no, operator approval required
+</div>
+<div class="finding symptom">
+  <h3>GPU-NET-002: Network or topology bottleneck (see correlated findings)</h3>
+  <div class="meta">Low NCCL bus bandwidth · severity medium · confidence medium · evidence synthetic_fixture · symptom explained by GPU-NET-004</div>
+  <ul><li>large-message busbw 241.39 GB/s is 71.0% of expected 340.0 GB/s</li><li>busbw regression 33.4% vs baseline</li></ul>
+  <b>Validate</b><ol><li>Run per-node-pair ib_write_bw to find slow links</li><li>Compare against expected busbw for the topology and NIC rate</li></ol>
+  <b>Alternatives considered:</b> Expected value set too high for this topology; Benchmark contention with other jobs<br>
+  <b>Automatic remediation:</b> no, operator approval required
+</div>
+
+<h2>7. Recommended infrastructure changes</h2>
+<ul><li>[GPU-NET-004] Enable/tune ECN-based congestion control (DCQCN) and ECN marking thresholds</li><li>[GPU-NET-004] Ensure consistent trust mode (DSCP) and PFC on exactly the RoCE priority end to end</li></ul>
+
+<h2>8. Cost-performance analysis</h2>
+<table><tbody><tr><th>assumed cost per GPU-hour (USD)</th><td>2.5</td></tr><tr><th>output tokens/s (node)</th><td>11250.0</td></tr><tr><th>tokens per GPU-hour</th><td>5062500</td></tr><tr><th>cost per million output tokens (USD)</th><td>0.4938</td></tr><tr><th>basis</th><td>evidence tier synthetic_fixture; illustrative unless tier is hardware</td></tr></tbody></table>
+<h2>9. Qualification decision</h2>
+<table><thead><tr><th>Gate</th><th>Status</th><th>Observed</th><th>Threshold</th><th>Reason</th></tr></thead><tbody>
+<tr><td>nccl_correctness</td><td><span class="pill PASS">PASS</span></td><td class="num">0</td><td class="num">0</td><td>0 wrong values reported by nccl-tests</td></tr><tr><td>nccl_bandwidth_regression</td><td><span class="pill FAIL">FAIL</span></td><td class="num">33.42</td><td class="num">10.0</td><td>busbw 241.39 vs baseline 362.55 GB/s</td></tr><tr><td>nccl_expected_bandwidth <span class="meta">(advisory)</span></td><td><span class="pill NOTRUN">NOT RUN</span></td><td class="num">None</td><td class="num">None</td><td>profile defines no expected bus bandwidth</td></tr><tr><td>inference_p95_regression</td><td><span class="pill PASS">PASS</span></td><td class="num">0.87</td><td class="num">10.0</td><td>P95 2310.0 ms vs baseline 2290.0 ms</td></tr><tr><td>training_throughput_regression</td><td><span class="pill PASS">PASS</span></td><td class="num">0.65</td><td class="num">5.0</td><td>1840.0 vs baseline 1852.0 samples/s</td></tr><tr><td>gpu_allocation</td><td><span class="pill PASS">PASS</span></td><td class="num">8</td><td class="num">8</td><td>visible GPUs vs requested</td></tr><tr><td>unexpected_oom</td><td><span class="pill PASS">PASS</span></td><td class="num">0</td><td class="num">0</td><td>OOM events during run</td></tr><tr><td>uncorrectable_ecc</td><td><span class="pill PASS">PASS</span></td><td class="num">0</td><td class="num">0</td><td>new uncorrectable ECC errors</td></tr><tr><td>checkpoint_integrity</td><td><span class="pill PASS">PASS</span></td><td class="num">100.0</td><td class="num">100.0</td><td>checkpoint shards verified by sha256</td></tr><tr><td>evidence_completeness</td><td><span class="pill PASS">PASS</span></td><td class="num">8</td><td class="num">8</td><td>all mandatory metadata present</td></tr></tbody></table>
+<p class="meta">Thresholds are project acceptance criteria, not NVIDIA certification standards.</p><p class="meta">Skipped or not-run gates do not count as passed.</p>
+<h2>10. Known limitations and outstanding tests</h2>
+<ul><li>All numbers in this report come from synthetic fixtures. They demonstrate the analysis workflow and are not GPU, NCCL or fabric measurements.</li><li>Gate &#39;nccl_bandwidth_regression&#39; FAIL: busbw 241.39 vs baseline 362.55 GB/s</li><li>Gate &#39;nccl_expected_bandwidth&#39; NOT RUN: profile defines no expected bus bandwidth</li></ul>
+
+<footer>Independent project; not affiliated with or endorsed by NVIDIA. Thresholds are project acceptance criteria, not vendor certification standards.</footer>
+</body>
+</html>

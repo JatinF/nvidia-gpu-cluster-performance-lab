@@ -1,0 +1,123 @@
+# {{ r.title }}
+
+| | |
+|---|---|
+| Customer / scope | {{ r.customer }} |
+| Profile | {{ r.profile }} |
+| Evidence tier | **{{ r.evidence_tier }}** |
+| Qualification decision | **{{ r.qualification.get('decision', 'NOT EVALUATED') }}** ({{ r.qualification.get('overall', '-') }}) |
+| Generated | {{ r.generated }} |
+| Git commit | {{ r.provenance.get('git_commit', 'unknown') }} |
+
+## 1. Executive summary
+
+{% for line in r.executive_summary %}
+- {{ line }}
+{% endfor %}
+
+## 2. Tested configuration
+
+| Item | Value |
+|---|---|
+{% for k, v in r.configuration.items() %}
+| {{ k }} | {{ v }} |
+{% endfor %}
+
+## 3. GPU and fabric topology
+
+{% if r.topology.get('gpus') %}
+| GPU | Model | NUMA | Nearest NIC | Path | PCIe | NVLink active |
+|---|---|---|---|---|---|---|
+{% for g in r.topology.gpus %}
+| {{ g.index }} | {{ g.name }} | {{ g.numa_node }} | {{ g.nearest_nic }} | {{ g.nearest_nic_connection }} | Gen{{ g.pcie_gen }} x{{ g.pcie_width }} | {{ (g.nvlink or {}).get('active', '-') }} |
+{% endfor %}
+{% else %}
+No topology captured.
+{% endif %}
+
+{% if r.topology.get('rdma_ports') %}
+| RDMA device | State | Rate (Gb/s) | Link layer |
+|---|---|---|---|
+{% for p in r.topology.rdma_ports %}
+| {{ p.device }}/{{ p.port }} | {{ p.state }} / {{ p.physical_state }} | {{ p.rate_gbps }} | {{ p.link_layer }} |
+{% endfor %}
+{% endif %}
+
+## 4. Methodology
+
+{% for m in r.methodology %}
+- {{ m }}
+{% endfor %}
+
+## 5. Baseline vs candidate measurements
+
+| Suite | Metric | Baseline | Candidate | Unit | Change % | Evidence tier |
+|---|---|---|---|---|---|---|
+{% for m in r.measurements %}
+| {{ m.suite }} | {{ m.metric }} | {{ m.baseline }} | {{ m.candidate }} | {{ m.unit }} | {{ m.change_pct }} | {{ m.get('tier', r.evidence_tier) }} |
+{% endfor %}
+
+## 6. Bottleneck analysis
+
+{% for f in r.findings %}
+### {{ f.incident_id }}: {{ f.candidate_root_cause }}{% if f.explained_by %} (symptom, explained by {{ f.explained_by | join(', ') }}){% endif %}
+
+- Symptom: {{ f.symptom }}
+- Severity / confidence: {{ f.severity }} / {{ f.confidence }}
+- Evidence ({{ f.evidence_type }}):
+{% for e in f.evidence %}
+  - {{ e }}
+{% endfor %}
+- Alternative explanations: {{ f.alternative_explanations | join('; ') }}
+- Validation steps:
+{% for v in f.recommended_validation %}
+  1. {{ v }}
+{% endfor %}
+- Automatic remediation: {{ 'yes' if f.automatic_remediation else 'no (operator approval required)' }}
+
+{% else %}
+No findings.
+{% endfor %}
+
+## 7. Recommended infrastructure changes
+
+{% for rec in r.recommendations %}
+- {{ rec }}
+{% else %}
+- None.
+{% endfor %}
+
+## 8. Cost-performance analysis
+
+{% if r.cost %}
+| Item | Value |
+|---|---|
+{% for k, v in r.cost.items() %}
+| {{ k }} | {{ v }} |
+{% endfor %}
+{% else %}
+Not evaluated.
+{% endif %}
+
+## 9. Qualification decision
+
+**{{ r.qualification.get('decision', 'NOT EVALUATED') }}** (required tier: {{ r.qualification.get('required_tier', '-') }})
+
+| Gate | Status | Observed | Threshold | Reason |
+|---|---|---|---|---|
+{% for g in r.qualification.get('gates', []) %}
+| {{ g.gate }} | {{ g.status }} | {{ g.observed }} | {{ g.threshold }} | {{ g.reason }} |
+{% endfor %}
+
+{% for n in r.qualification.get('notes', []) %}
+> {{ n }}
+{% endfor %}
+
+## 10. Known limitations and outstanding tests
+
+{% for l in r.limitations %}
+- {{ l }}
+{% endfor %}
+
+---
+Independent project; not affiliated with or endorsed by NVIDIA. Thresholds are project acceptance criteria, not vendor certification standards.

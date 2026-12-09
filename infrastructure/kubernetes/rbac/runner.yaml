@@ -1,0 +1,17 @@
+# Least-privilege identity for benchmark pods: no Kubernetes API access is needed inside jobs.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gpulab-runner
+  namespace: gpulab
+automountServiceAccountToken: false
+---
+# Read-only role for the gpulab CLI/API to inspect GPU nodes (kubectl get nodes/pods). No write verbs.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: gpulab-readonly
+rules:
+  - apiGroups: [""]
+    resources: ["nodes", "pods"]
+    verbs: ["get", "list", "watch"]

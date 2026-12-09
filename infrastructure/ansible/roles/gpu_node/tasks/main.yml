@@ -1,0 +1,25 @@
+- name: Create capture dir
+  ansible.builtin.file: {path: /tmp/gpulab-capture, state: directory, mode: "0755"}
+
+- name: Capture tool output (read-only commands; failures recorded, not fatal)
+  ansible.builtin.shell: "{{ item.cmd }} > /tmp/gpulab-capture/{{ item.file }} 2>/dev/null || true"
+  loop:
+    - {cmd: "nvidia-smi -L", file: nvidia-smi-L.txt}
+    - {cmd: "nvidia-smi -q", file: nvidia-smi-q.txt}
+    - {cmd: "nvidia-smi topo -m", file: nvidia-smi-topo-m.txt}
+    - {cmd: "nvidia-smi nvlink -s", file: nvidia-smi-nvlink-s.txt}
+    - {cmd: "nvidia-smi --query-gpu=index,uuid,name,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw,power.limit,pci.bus_id,driver_version,clocks.sm,clocks.max.sm --format=csv,noheader,nounits", file: nvidia-smi-query.csv}
+    - {cmd: "lscpu", file: lscpu.txt}
+    - {cmd: "numactl --hardware", file: numactl-hardware.txt}
+    - {cmd: "lspci -vv", file: lspci-vv.txt}
+    - {cmd: "rdma link show", file: rdma-link.txt}
+    - {cmd: "ibv_devinfo", file: ibv_devinfo.txt}
+    - {cmd: "ibstat", file: ibstat.txt}
+    - {cmd: "lsblk -J -b -o NAME,TYPE,SIZE,ROTA,TRAN,MODEL,MOUNTPOINT,FSTYPE", file: lsblk.json}
+  changed_when: false
+
+- name: Fetch captures
+  ansible.posix.synchronize:
+    mode: pull
+    src: /tmp/gpulab-capture/
+    dest: "captures/{{ inventory_hostname }}/"

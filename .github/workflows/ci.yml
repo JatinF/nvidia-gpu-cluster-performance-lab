@@ -1,0 +1,101 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install (CPU torch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"
+          pip freeze > pip-freeze.txt
+      - name: Lint
+        run: ruff check src tests workloads scripts
+      - name: Fixtures are reproducible
+        run: |
+          gpulab fixtures generate > /dev/null
+          git diff --exit-code -- fixtures/incident-scenarios
+      - name: Tests (unit, integration, regression; hardware tests report NOT RUN)
+        run: pytest -q --cov=gpu_performance_lab --cov-report=term --cov-report=xml --cov-fail-under=85 -o junit_family=xunit2 --junitxml=pytest.xml
+      - name: Tier 1 demonstration
+        run: |
+          gpulab simulate --all --out-dir results/synthetic/scenarios
+          gpulab qualify --scenario healthy-baseline --profile h100-reference || test $? -eq 2
+          gpulab report --scenario rdma-fallback --format all --out-dir results/synthetic/ci-reports
+          gpulab benchmark --suite nccl --db /tmp/ci.sqlite3 -o results/synthetic/ci-nccl.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-py${{ matrix.python }}
+          path: |
+            pip-freeze.txt
+            pytest.xml
+            coverage.xml
+            results/synthetic/ci-reports
+            results/synthetic/ci-nccl.json
+
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: dashboard
+      - run: npm run build
+        working-directory: dashboard
+
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - name: Helm lint and render (digest required)
+        run: |
+          helm lint infrastructure/helm/gpu-performance-lab --set image.digest=sha256:0000000000000000000000000000000000000000000000000000000000000000
+          helm template t infrastructure/helm/gpu-performance-lab --set image.digest=sha256:0000000000000000000000000000000000000000000000000000000000000000 --set api.enabled=true > /tmp/rendered.yaml
+          ! helm template t infrastructure/helm/gpu-performance-lab 2>/dev/null
+      - name: YAML parses
+        run: |
+          python -c "import sys,yaml,pathlib; [list(yaml.safe_load_all(p.read_text())) for p in pathlib.Path('infrastructure/kubernetes').rglob('*.yaml')]; [yaml.safe_load(p.read_text()) for p in pathlib.Path('monitoring').rglob('*.yml')]; print('ok')"
+      - name: Slurm scripts are valid bash
+        run: for f in infrastructure/slurm/*.sbatch scripts/*.sh workloads/*/*.sh; do bash -n "$f"; done
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: gpulab:ci
+          load: true
+      - name: Container smoke test
+        run: |
+          docker run --rm gpulab:ci profiles
+          docker run --rm gpulab:ci diagnose --scenario rdma-fallback | grep -q GPU-NET-001

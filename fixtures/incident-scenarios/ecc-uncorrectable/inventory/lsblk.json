@@ -1,0 +1,44 @@
+{
+  "blockdevices": [
+    {
+      "name": "nvme0n1",
+      "type": "disk",
+      "size": "3840755982336",
+      "rota": false,
+      "tran": "nvme",
+      "model": "SAMSUNG MZQL23T8HCLS-00A07",
+      "mountpoint": "/raid",
+      "fstype": "xfs"
+    },
+    {
+      "name": "nvme1n1",
+      "type": "disk",
+      "size": "3840755982336",
+      "rota": false,
+      "tran": "nvme",
+      "model": "SAMSUNG MZQL23T8HCLS-00A07",
+      "mountpoint": null,
+      "fstype": "xfs"
+    },
+    {
+      "name": "nvme2n1",
+      "type": "disk",
+      "size": "3840755982336",
+      "rota": false,
+      "tran": "nvme",
+      "model": "SAMSUNG MZQL23T8HCLS-00A07",
+      "mountpoint": null,
+      "fstype": "xfs"
+    },
+    {
+      "name": "nvme3n1",
+      "type": "disk",
+      "size": "3840755982336",
+      "rota": false,
+      "tran": "nvme",
+      "model": "SAMSUNG MZQL23T8HCLS-00A07",
+      "mountpoint": null,
+      "fstype": "xfs"
+    }
+  ]
+}

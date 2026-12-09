@@ -1,0 +1,26 @@
+{
+  "run_id": "na",
+  "suite": "inference",
+  "name": "vllm",
+  "status": "SKIPPED",
+  "tier": "cpu_measurement",
+  "reason": "vllm endpoint not reachable at http://localhost:8000",
+  "metrics": {},
+  "units": {},
+  "repetitions": 0,
+  "config": {},
+  "commands": [],
+  "raw_log": null,
+  "provenance": {
+    "timestamp": "2026-12-09T01:23:45+00:00",
+    "hostname": "local-dev-host",
+    "git_commit": "uncommitted",
+    "git_dirty": true,
+    "tool_versions": {
+      "gpu_performance_lab": "0.1.0",
+      "torch": "2.14.1+cpu"
+    },
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

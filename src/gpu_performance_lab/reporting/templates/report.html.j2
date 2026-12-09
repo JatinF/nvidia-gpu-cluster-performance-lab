@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ r.title }}</title>
+<style>
+  :root { --fg:#1d2430; --muted:#5b6472; --line:#d9dee5; --bg:#ffffff; --panel:#f6f8fa;
+          --pass:#1a7f37; --fail:#cf222e; --skip:#9a6700; --nr:#57606a; --accent:#2f6f3e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e6edf3; --muted:#9da7b3; --line:#30363d; --bg:#0d1117; --panel:#161b22;
+            --pass:#3fb950; --fail:#f85149; --skip:#d29922; --nr:#8b949e; --accent:#56d364; }
+  }
+  body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg);
+         max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 19px; margin-top: 36px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  .meta { color: var(--muted); }
+  .banner { border: 1px solid var(--skip); background: color-mix(in srgb, var(--skip) 10%, transparent); padding: 10px 14px; border-radius: 6px; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--panel); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; }
+  .PASS { color: var(--pass); } .FAIL { color: var(--fail); } .SKIPPED { color: var(--skip); } .NOT\ RUN, .NOTRUN { color: var(--nr); }
+  .decision { font-size: 18px; font-weight: 700; }
+  .finding { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 12px 0; background: var(--panel); }
+  .finding.symptom { opacity: .8; }
+  ul { padding-left: 20px; } footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>{{ r.title }}</h1>
+<div class="meta">{{ r.customer }} · profile <b>{{ r.profile }}</b> · evidence tier <b>{{ r.evidence_tier }}</b> · generated {{ r.generated }} · commit {{ r.provenance.get('git_commit', 'unknown')[:12] }}</div>
+{% if r.evidence_tier in ('synthetic_fixture', 'cpu_measurement') %}
+<div class="banner"><b>Evidence notice.</b> {{ r.limitations[0] }}</div>
+{% endif %}
+
+<h2>1. Executive summary</h2>
+<p class="decision">Decision: <span class="{{ r.qualification.get('overall', 'NOT RUN') | replace(' ', '') }}">{{ r.qualification.get('decision', 'NOT EVALUATED') }}</span></p>
+<ul>{% for line in r.executive_summary %}<li>{{ line }}</li>{% endfor %}</ul>
+
+<h2>2. Tested configuration</h2>
+<table><tbody>{% for k, v in r.configuration.items() %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table>
+
+<h2>3. GPU and fabric topology</h2>
+{% if r.topology.get('gpus') %}
+<table><thead><tr><th>GPU</th><th>Model</th><th>NUMA</th><th>Nearest NIC</th><th>Path</th><th>PCIe</th><th>NVLink active</th></tr></thead><tbody>
+{% for g in r.topology.gpus %}<tr><td>{{ g.index }}</td><td>{{ g.name }}</td><td>{{ g.numa_node }}</td><td>{{ g.nearest_nic }}</td><td>{{ g.nearest_nic_connection }}</td><td>Gen{{ g.pcie_gen }} x{{ g.pcie_width }}</td><td class="num">{{ (g.nvlink or {}).get('active', '-') }}</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% if r.topology.get('rdma_ports') %}
+<table><thead><tr><th>RDMA device</th><th>State</th><th>Rate (Gb/s)</th><th>Link layer</th></tr></thead><tbody>
+{% for p in r.topology.rdma_ports %}<tr><td>{{ p.device }}/{{ p.port }}</td><td>{{ p.state }} / {{ p.physical_state }}</td><td class="num">{{ p.rate_gbps }}</td><td>{{ p.link_layer }}</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+
+<h2>4. Methodology</h2>
+<ul>{% for m in r.methodology %}<li>{{ m }}</li>{% endfor %}</ul>
+
+<h2>5. Baseline vs candidate measurements</h2>
+<table><thead><tr><th>Suite</th><th>Metric</th><th>Baseline</th><th>Candidate</th><th>Unit</th><th>Change %</th><th>Tier</th></tr></thead><tbody>
+{% for m in r.measurements %}<tr><td>{{ m.suite }}</td><td>{{ m.metric }}</td><td class="num">{{ m.baseline }}</td><td class="num">{{ m.candidate }}</td><td>{{ m.unit }}</td><td class="num">{{ m.change_pct }}</td><td>{{ m.get('tier', r.evidence_tier) }}</td></tr>{% endfor %}
+</tbody></table>
+
+<h2>6. Bottleneck analysis</h2>
+{% for f in r.findings %}
+<div class="finding{% if f.explained_by %} symptom{% endif %}">
+  <h3>{{ f.incident_id }}: {{ f.candidate_root_cause }}</h3>
+  <div class="meta">{{ f.symptom }} · severity {{ f.severity }} · confidence {{ f.confidence }} · evidence {{ f.evidence_type }}{% if f.explained_by %} · symptom explained by {{ f.explained_by | join(', ') }}{% endif %}</div>
+  <ul>{% for e in f.evidence %}<li>{{ e }}</li>{% endfor %}</ul>
+  <b>Validate</b><ol>{% for v in f.recommended_validation %}<li>{{ v }}</li>{% endfor %}</ol>
+  <b>Alternatives considered:</b> {{ f.alternative_explanations | join('; ') }}<br>
+  <b>Automatic remediation:</b> {{ 'yes' if f.automatic_remediation else 'no, operator approval required' }}
+</div>
+{% else %}<p>No findings.</p>{% endfor %}
+
+<h2>7. Recommended infrastructure changes</h2>
+<ul>{% for rec in r.recommendations %}<li>{{ rec }}</li>{% else %}<li>None.</li>{% endfor %}</ul>
+
+<h2>8. Cost-performance analysis</h2>
+{% if r.cost %}<table><tbody>{% for k, v in r.cost.items() %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table>{% else %}<p>Not evaluated.</p>{% endif %}
+
+<h2>9. Qualification decision</h2>
+<table><thead><tr><th>Gate</th><th>Status</th><th>Observed</th><th>Threshold</th><th>Reason</th></tr></thead><tbody>
+{% for g in r.qualification.get('gates', []) %}<tr><td>{{ g.gate }}{% if not g.mandatory %} <span class="meta">(advisory)</span>{% endif %}</td><td><span class="pill {{ g.status | replace(' ', '') }}">{{ g.status }}</span></td><td class="num">{{ g.observed }}</td><td class="num">{{ g.threshold }}</td><td>{{ g.reason }}</td></tr>{% endfor %}
+</tbody></table>
+{% for n in r.qualification.get('notes', []) %}<p class="meta">{{ n }}</p>{% endfor %}
+
+<h2>10. Known limitations and outstanding tests</h2>
+<ul>{% for l in r.limitations %}<li>{{ l }}</li>{% endfor %}</ul>
+
+<footer>Independent project; not affiliated with or endorsed by NVIDIA. Thresholds are project acceptance criteria, not vendor certification standards.</footer>
+</body>
+</html>

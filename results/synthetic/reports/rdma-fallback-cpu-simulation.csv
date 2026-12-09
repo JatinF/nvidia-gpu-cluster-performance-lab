@@ -1,0 +1,9 @@
+suite,metric,baseline,candidate,unit,change_pct,evidence_tier
+nccl all_reduce,large_msg_busbw_gbs,362.55,21.5,GB/s,-94.07,synthetic_fixture
+nccl all_reduce,peak_busbw_gbs,364.46,21.52,GB/s,-94.1,synthetic_fixture
+nccl all_reduce,small_msg_latency_us,31.88,87.18,us,-173.46,synthetic_fixture
+training,samples_per_s,1852.0,690.0,samples/s,-62.74,synthetic_fixture
+inference,e2e_p95_ms,2290.0,2310.0,ms,-0.87,synthetic_fixture
+inference,ttft_p95_ms,178.0,182.0,ms,-2.25,synthetic_fixture
+inference,output_tokens_per_s,11300.0,11250.0,tokens/s,-0.44,synthetic_fixture
+storage,write_mib_s,,5200.0,MiB/s,,synthetic_fixture

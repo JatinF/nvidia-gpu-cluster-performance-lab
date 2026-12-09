@@ -1,0 +1,17 @@
+description: >-
+  Blackwell (B200 / GB200 NVL72) reference profile (NVLink 5, ConnectX-8 / Spectrum-X capable).
+  UNVERIFIED - placeholders until executed on Blackwell systems.
+required_tier: multi_node_rdma
+suites: [discovery, nccl, nccl_multinode, rdma, training_gpu, inference, dcgm]
+required_capabilities: [nvidia_driver, rdma_core, perftest, mpi, dcgm, "gpu>=8", "nodes>=2"]
+hardware:
+  gpu_model: NVIDIA B200
+  gpus_per_node: 8
+  nodes: 2
+  expected_intra_node_busbw_gbs: null   # unknown until measured; gate reports NOT RUN
+  expected_inter_node_busbw_gbs: null
+  nic_rate_gbps: 800
+  fabric: infiniband
+  pcie_gen: 6
+  nvlink: true
+  verified: false

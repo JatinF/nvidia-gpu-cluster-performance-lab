@@ -1,0 +1,6 @@
+{
+  "write_mib_s": 5200.0,
+  "read_mib_s": 7400.0,
+  "integrity_pct": 100.0,
+  "shards": 16
+}

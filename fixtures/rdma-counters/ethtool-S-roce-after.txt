@@ -1,0 +1,13 @@
+NIC statistics:
+     rx_packets_phy: 972331002
+     tx_packets_phy: 911822110
+     rx_prio3_pause: 2401200
+     tx_prio3_pause: 600980
+     rx_pause_ctrl_phy: 1200
+     np_ecn_marked_roce_packets: 95300
+     np_cnp_sent: 95280
+     rp_cnp_handled: 270
+     rx_discards_phy: 1310
+     rx_out_of_buffer: 0
+     out_of_sequence: 2250
+     packet_seq_err: 0

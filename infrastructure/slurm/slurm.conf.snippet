@@ -1,0 +1,10 @@
+# Relevant slurm.conf lines for GPU scheduling and GPU accounting (merge into the site config).
+GresTypes=gpu
+SelectType=select/cons_tres
+SelectTypeParameters=CR_Core_Memory
+AccountingStorageTRES=gres/gpu,gres/gpu:h100
+# GPU utilization/memory accounting requires the NVML-enabled acct_gather plugin:
+AcctGatherEnergyType=acct_gather_energy/gpu
+JobAcctGatherType=jobacct_gather/cgroup
+NodeName=gpu[001-016] Gres=gpu:h100:8 CPUs=224 RealMemory=2000000 State=UNKNOWN
+PartitionName=gpu Nodes=gpu[001-016] Default=YES MaxTime=INFINITE State=UP

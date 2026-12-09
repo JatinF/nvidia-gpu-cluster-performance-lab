@@ -1,0 +1,34 @@
+{{- if .Values.api.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-api
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector: {matchLabels: {app: gpulab-api}}
+  template:
+    metadata: {labels: {app: gpulab-api}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001}
+      containers:
+        - name: api
+          image: {{ include "gpulab.image" . }}
+          args: ["serve", "--host", "0.0.0.0", "--port", "8080"]
+          ports: [{containerPort: 8080}]
+          {{- if .Values.api.tokenSecretName }}
+          env:
+            - name: GPULAB_API_TOKEN
+              valueFrom: {secretKeyRef: {name: {{ .Values.api.tokenSecretName }}, key: token}}
+          {{- end }}
+          readinessProbe: {httpGet: {path: /health, port: 8080}}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: {{ .Release.Name }}-api, namespace: {{ .Values.namespace }}}
+spec:
+  selector: {app: gpulab-api}
+  ports: [{port: 8080, targetPort: 8080}]
+{{- end }}

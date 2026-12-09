@@ -1,0 +1,47 @@
+18:00.0 3D controller: NVIDIA Corporation GH100 [H100 SXM5 80GB] (rev a1)
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+2a:00.0 3D controller: NVIDIA Corporation GH100 [H100 SXM5 80GB] (rev a1)
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+3a:00.0 3D controller: NVIDIA Corporation GH100 [H100 SXM5 80GB] (rev a1)
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+5d:00.0 3D controller: NVIDIA Corporation GH100 [H100 SXM5 80GB] (rev a1)
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+9a:00.0 3D controller: NVIDIA Corporation GH100 [H100 SXM5 80GB] (rev a1)
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+ab:00.0 3D controller: NVIDIA Corporation GH100 [H100 SXM5 80GB] (rev a1)
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+ba:00.0 3D controller: NVIDIA Corporation GH100 [H100 SXM5 80GB] (rev a1)
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+db:00.0 3D controller: NVIDIA Corporation GH100 [H100 SXM5 80GB] (rev a1)
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+17:00.0 Infiniband controller: Mellanox Technologies MT2910 Family [ConnectX-7]
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+29:00.0 Infiniband controller: Mellanox Technologies MT2910 Family [ConnectX-7]
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+39:00.0 Infiniband controller: Mellanox Technologies MT2910 Family [ConnectX-7]
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16
+
+5c:00.0 Infiniband controller: Mellanox Technologies MT2910 Family [ConnectX-7]
+	LnkCap:	Port #0, Speed 32GT/s, Width x16, ASPM not supported
+	LnkSta:	Speed 32GT/s, Width x16

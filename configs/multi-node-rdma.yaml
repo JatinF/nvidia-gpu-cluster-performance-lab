@@ -1,0 +1,8 @@
+description: Two or more RDMA-capable GPU nodes. Inter-node NCCL, IB/RoCE diagnostics, GPUDirect RDMA.
+required_tier: multi_node_rdma
+suites: [discovery, nccl, nccl_multinode, rdma, training_gpu, dcgm]
+required_capabilities: [nvidia_driver, rdma_core, perftest, mpi, "gpu>=1", "nodes>=2"]
+hardware:
+  nodes: 2
+  fabric: infiniband
+  verified: false

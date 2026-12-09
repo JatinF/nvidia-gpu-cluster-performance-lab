@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "gpus": [],
+  "gpu_count": 0,
+  "cpu": {},
+  "numa": null,
+  "topology": {},
+  "pcie_degraded": [],
+  "rdma_ports": [],
+  "rdma_links": [],
+  "ibv_devices": {},
+  "storage": [],
+  "software": {
+    "driver_version": null,
+    "cuda_version": null,
+    "os": "Windows-11-10.0.26300-SP0",
+    "kernel": "11",
+    "torch": "2.14.1+cpu"
+  },
+  "sources": {
+    "gpu_list": "not_available",
+    "gpu_query": "not_available",
+    "gpu_detail": "not_available",
+    "topology": "not_available",
+    "nvlink": "not_available",
+    "cpu": "not_available",
+    "numa": "not_available",
+    "pcie": "not_available",
+    "rdma_links": "not_available",
+    "ibv_devinfo": "not_available",
+    "ibstat": "not_available",
+    "storage": "not_available"
+  },
+  "host": "local-dev-host",
+  "evidence_tier": "cpu_measurement",
+  "node_count": 1,
+  "provenance": {
+    "timestamp": "2026-12-09T01:22:45+00:00",
+    "hostname": "local-dev-host",
+    "git_commit": "uncommitted",
+    "git_dirty": true,
+    "tool_versions": {
+      "gpu_performance_lab": "0.1.0",
+      "torch": "2.14.1+cpu"
+    },
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "capture_source": "live",
+  "topology_graph": {
+    "nodes": [],
+    "edges": []
+  }
+}
