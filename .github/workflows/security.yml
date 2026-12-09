@@ -33,6 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Full-history scan with the pinned CLI. The gitleaks action scans "<first pushed>^..HEAD",
+      # which fails when the push contains the root commit (no parent).
+      - name: gitleaks (full history)
+        run: docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.24.3 git . --redact -v --exit-code 1
