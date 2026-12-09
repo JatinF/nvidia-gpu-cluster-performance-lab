@@ -14,7 +14,7 @@ WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
 RUN pip install --no-cache-dir . && \
-    pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"
+    pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu "torch>=2.2" numpy
 COPY configs ./configs
 COPY fixtures ./fixtures
 COPY workloads ./workloads

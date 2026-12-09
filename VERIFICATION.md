@@ -58,7 +58,7 @@ behaviour and is covered by tests.
 ## Reproduce
 
 ```bash
-pip install -e ".[dev]" && pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"
+pip install -e ".[dev]" && pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2" && pip install "numpy>=1.24"
 pytest -q --cov=gpu_performance_lab --cov-fail-under=85
 gpulab simulate --all
 bash scripts/demo.sh

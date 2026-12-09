@@ -26,7 +26,7 @@ with every hardware gate `SKIPPED`, by design. See [VERIFICATION.md](VERIFICATIO
 
 ```bash
 pip install -e ".[dev]"
-pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"   # for CPU training workloads
+pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2" && pip install "numpy>=1.24"   # for CPU training workloads
 
 gpulab simulate --all                      # generate + diagnose 16 incident scenarios
 gpulab diagnose --scenario rdma-fallback   # root-cause analysis with evidence and validation steps

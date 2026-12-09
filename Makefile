@@ -2,7 +2,7 @@
 
 install:
 	pip install -e ".[dev]"
-	pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"
+	pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2" && pip install "numpy>=1.24"
 
 test:
 	pytest -q

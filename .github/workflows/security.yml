@@ -19,7 +19,7 @@ jobs:
           pip install -e .
           pip-audit --skip-editable
       - name: Bandit (source)
-        run: bandit -q -r src -s B101,B404,B603,B607,B110
+        run: bandit -q -r src -s B101,B404,B603,B607,B110,B311,B105,B108  # seeded RNG for synthetic data, "PASS" status, /dev/shm mountPath
   node-deps:
     runs-on: ubuntu-latest
     steps:
