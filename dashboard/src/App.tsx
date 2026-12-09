@@ -51,7 +51,7 @@ export function App() {
     <>
       <header>
         <h1>GPU Cluster Performance Lab</h1>
-        <p>Qualification, NCCL/fabric diagnostics and root-cause analysis. Independent project; not affiliated with NVIDIA.</p>
+        <p>Qualification, NCCL/fabric diagnostics and root-cause analysis. By Jatinder Singh. Independent project; not affiliated with NVIDIA.</p>
       </header>
       <div className="filters">
         <label>Scenario

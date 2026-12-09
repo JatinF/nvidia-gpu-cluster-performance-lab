@@ -9,7 +9,7 @@ description = "Independent GPU infrastructure qualification, NCCL/RDMA diagnosti
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "GPU Cluster Performance Lab contributors" }]
+authors = [{ name = "Jatinder Singh" }]
 dependencies = [
   "pydantic>=2.6,<3",
   "PyYAML>=6.0,<7",

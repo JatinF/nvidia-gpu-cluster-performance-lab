@@ -1,5 +1,7 @@
 # GPU Cluster Performance Lab
 
+By **Jatinder Singh**
+
 `nvidia-gpu-cluster-performance-lab` is a GPU infrastructure qualification and performance-diagnostics framework. It covers
 topology discovery, NCCL collective benchmarking, InfiniBand/RoCE/GPUDirect RDMA diagnostics, distributed
 PyTorch training and LLM inference benchmarks, Kubernetes and Slurm execution, DCGM/Nsight telemetry, a
@@ -126,6 +128,10 @@ docs/                      architecture, methodology, hardware matrix, deploymen
 - [Troubleshooting runbooks](docs/troubleshooting/) · [Example reports](docs/performance-reports/)
 - [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Verification report](VERIFICATION.md)
 
+## Author
+
+Jatinder Singh ([@JatinF](https://github.com/JatinF))
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT © 2026 Jatinder Singh. See [LICENSE](LICENSE).
