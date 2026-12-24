@@ -26,6 +26,7 @@ FILLS = {
 }
 ACCENT = {
     "blue": "#1c6dd0",
+    "yellow": "#a67c00",
     "orange": "#e8590c",
     "green": "#2f9e44",
     "red": "#d6336c",
@@ -44,6 +45,9 @@ class Sketch:
         self.w, self.h, self.title, self.subtitle = w, h, title, subtitle
         self.r = random.Random(seed)
         self.out: list[str] = []
+        self.labels: list[str] = []  # drawn last, so no line crosses a label
+        self.titles: list[tuple] = []
+        self.segments: list[tuple] = []
         self.boxes: dict[str, tuple[float, float, float, float]] = {}
 
     # ---- primitives ----
@@ -86,15 +90,17 @@ class Sketch:
             hx, hy = to[0] + 13 * math.cos(a), to[1] + 13 * math.sin(a)
             self._stroke(self._curve(hx, hy, *to, rough=0.4), color, width)
 
-    def text(self, x, y, s, size=16, anchor="middle", color=INK, weight=400):
+    def text(self, x, y, s, size=16, anchor="middle", color=INK, weight=400, halo=False):
+        out = self.labels if halo else self.out
+        extra = ' stroke="#fffdf8" stroke-width="6" stroke-linejoin="round" paint-order="stroke"' if halo else ""
         lines = s.split("\n")
         lh = size * 1.28
         y0 = y - (len(lines) - 1) * lh / 2
         for i, ln in enumerate(lines):
-            self.out.append(
+            out.append(
                 f'<text x="{x:.1f}" y="{y0 + i * lh:.1f}" font-size="{size}" '
                 f'text-anchor="{anchor}" dominant-baseline="central" fill="{color}" '
-                f'font-weight="{weight}">{esc(ln)}</text>'
+                f'font-weight="{weight}"{extra}>{esc(ln)}</text>'
             )
 
     def _rect_path(self, x, y, w, h):
@@ -155,7 +161,27 @@ class Sketch:
     def group(self, x, y, w, h, label, color="gray", size=18):
         c = ACCENT.get(color, color)
         self._stroke(self._rect_path(x, y, w, h), c, 1.5, dash="9 7", opacity=0.9)
-        self.text(x + 14, y + 20, label, size, anchor="start", color=c, weight=600)
+        self.titles.append((x, y, w, label, size, c))
+
+    def _place_titles(self):
+        """Put each group title left, right or centre: the first spot no arrow crosses."""
+        for x, y, w, label, size, c in self.titles:
+            tw = len(label) * size * 0.56
+            spots = [x + 14, x + w - 14 - tw, x + (w - tw) / 2]
+
+            def hits(tx, ty=y, tw=tw):
+                n = 0
+                for (ax, ay), (bx, by) in self.segments:
+                    for i in range(41):
+                        px, py = ax + (bx - ax) * i / 40, ay + (by - ay) * i / 40
+                        if tx - 10 < px < tx + tw + 10 and ty + 6 < py < ty + 36:
+                            n += 1
+                            break
+                return n
+
+            tx = min(spots, key=hits)  # ties keep the leftmost spot
+            self.text(tx, y + 20, label, size, anchor="start", color=c, weight=600, halo=True)
+        self.titles = []
 
     def note(self, x, y, s, size=14, anchor="start", color=MUTED):
         self.text(x, y, s, size, anchor=anchor, color=color)
@@ -169,9 +195,11 @@ class Sketch:
         dx, dy = toward[0] - cx, toward[1] - cy
         if dx == 0 and dy == 0:
             return cx, cy
-        t = min(
-            (w / 2 + 7) / abs(dx) if dx else 1e9, (h / 2 + 7) / abs(dy) if dy else 1e9
-        )
+        if abs(dy) > h / 2 + 30:  # another row: leave through the facing edge
+            off = dx * (h / 2 + 7) / abs(dy)
+            lim = w / 2 - 18
+            return cx + max(-lim, min(lim, off)), cy + math.copysign(h / 2 + 7, dy)
+        t = min((w / 2 + 7) / abs(dx) if dx else 1e9, (h / 2 + 7) / abs(dy) if dy else 1e9)
         return cx + dx * t, cy + dy * t
 
     def _center(self, ref):
@@ -198,6 +226,7 @@ class Sketch:
         c = ACCENT.get(color, color)
         ca, cb = self._center(a), self._center(b)
         p1, p2 = self._anchor(a, cb), self._anchor(b, ca)
+        self.segments.append((p1, p2))
         L = math.hypot(p2[0] - p1[0], p2[1] - p1[1]) or 1
         nx, ny = -(p2[1] - p1[1]) / L, (p2[0] - p1[0]) / L
         ctrl = ((p1[0] + p2[0]) / 2 + nx * bend, (p1[1] + p2[1]) / 2 + ny * bend)
@@ -216,30 +245,29 @@ class Sketch:
                 label,
                 lsize,
                 color=c if color != "ink" else MUTED,
+                halo=True,
             )
 
     def legend(self, x, y, items, gap=250):
         for i, (label, color, dash) in enumerate(items):
             lx = x + i * gap
-            self.line(
-                (lx, y), (lx + 40, y), ACCENT.get(color, color), 2.6, dash, rough=0.4
-            )
+            self.line((lx, y), (lx + 40, y), ACCENT.get(color, color), 2.6, dash, rough=0.4)
             self.note(lx + 50, y, label, 14, color=INK)
 
     # ---- output ----
     def svg(self) -> str:
+        self._place_titles()
         head = [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" '
             f'height="{self.h}" viewBox="0 0 {self.w} {self.h}" font-family="{FONT}" '
             f'role="img" aria-label="{esc(self.title)}">',
             f"<title>{esc(self.title)}</title>",
-            f'<rect x="0" y="0" width="{self.w}" height="{self.h}" rx="14" '
-            'fill="#fffdf8"/>',
+            f'<rect x="0" y="0" width="{self.w}" height="{self.h}" rx="14" fill="#fffdf8"/>',
         ]
         self.text(36, 36, self.title, 26, anchor="start", weight=700)
         if self.subtitle:
             self.note(36, 66, self.subtitle, 14.5)
-        return "\n".join(head + self.out + ["</svg>"]) + "\n"
+        return "\n".join(head + self.out + self.labels + ["</svg>"]) + "\n"
 
 
 # ==========================================================================
@@ -258,14 +286,7 @@ def _lines(s):
 
 def _need(box, size, sub_size):
     lab, sub = _lines(box["label"]), _lines(box.get("sub"))
-    w = (
-        max(
-            [len(x) * size * CHAR_W for x in lab]
-            + [len(x) * sub_size * CHAR_W for x in sub]
-            + [60]
-        )
-        + 34
-    )
+    w = max([len(x) * size * CHAR_W for x in lab] + [len(x) * sub_size * CHAR_W for x in sub] + [60]) + 34
     h = 24 + len(lab) * size * 1.28 + (6 + len(sub) * sub_size * 1.28 if sub else 0)
     return w, max(h, 62)
 
@@ -288,9 +309,7 @@ def _norm_box(b, defaults=None):
 
 def render(spec: dict) -> str:
     W = spec.get("width", 1400)
-    d = Sketch(
-        W, 100, spec["title"], spec.get("subtitle", ""), seed=spec.get("seed", 7)
-    )
+    d = Sketch(W, 100, spec["title"], spec.get("subtitle", ""), seed=spec.get("seed", 7))
     y = 100 if spec.get("subtitle") else 82
     row_top, box_row = [], {}
     x0, x1 = 40, W - 40
@@ -302,10 +321,7 @@ def render(spec: dict) -> str:
         widths = [(x1 - x0 - gaps) * f / sum(fracs) for f in fracs]
         plans, gx = [], x0
         for g, gw in zip(groups, widths, strict=False):
-            boxes = [
-                _norm_box(b, {k: g[k] for k in ("fill", "dash") if k in g})
-                for b in g.get("boxes", [])
-            ]
+            boxes = [_norm_box(b, {k: g[k] for k in ("fill", "dash") if k in g}) for b in g.get("boxes", [])]
             cols = g.get("cols") or (len(boxes) if len(groups) == 1 else 1)
             cols = max(1, min(cols, len(boxes) or 1))
             size, sub_size = g.get("size", 16), g.get("sub_size", 13)
@@ -327,16 +343,7 @@ def render(spec: dict) -> str:
                     break
             bw = min(bw, max([g.get("max_box", 330)] + [n[0] for n in need]))
             nrows = math.ceil(len(boxes) / cols) if boxes else 0
-            rh = [
-                max(
-                    [
-                        need[i][1]
-                        for i in range(r * cols, min(len(boxes), (r + 1) * cols))
-                    ]
-                    + [0]
-                )
-                for r in range(nrows)
-            ]
+            rh = [max([need[i][1] for i in range(r * cols, min(len(boxes), (r + 1) * cols))] + [0]) for r in range(nrows)]
             head = HEADER if g.get("label") else PAD
             gh = head + sum(rh) + GAP_Y * max(0, nrows - 1) + PAD
             plans.append((g, gx, gw, boxes, cols, bw, rh, head, gh, size, sub_size))
@@ -344,9 +351,7 @@ def render(spec: dict) -> str:
         H = max(p[8] for p in plans) if plans else 0
         for g, gx, gw, boxes, cols, bw, rh, head, gh, size, sub_size in plans:
             if g.get("label") is not None or len(groups) > 1:
-                d.group(
-                    gx, y, gw, H, g.get("label") or "", g.get("color", "gray"), size=17
-                )
+                d.group(gx, y, gw, H, g.get("label") or "", g.get("color", "gray"), size=17)
             by = y + head + (H - gh) / 2 if g.get("center", True) else y + head
             for r in range(len(rh)):
                 items = boxes[r * cols : (r + 1) * cols]
@@ -396,14 +401,8 @@ def render(spec: dict) -> str:
             vertical = abs(by2 - ay) > abs(bx2 - ax)
             longest = max(len(x) for x in label.split("\n"))
             dx = longest * 13.5 * 0.3 + 10
-            mid_x = (
-                ((d._center(a)[0] + d._center(b)[0]) / 2)
-                if not isinstance(a, tuple)
-                else a[0]
-            )
-            opts["loff"] = (
-                ((-dx if mid_x > W - 260 else dx), 0) if vertical else (0, -15)
-            )
+            mid_x = ((d._center(a)[0] + d._center(b)[0]) / 2) if not isinstance(a, tuple) else a[0]
+            opts["loff"] = ((-dx if mid_x > W - 260 else dx), 0) if vertical else (0, -15)
         d.arrow(a, b, label, **opts)
     for i, n in enumerate(spec.get("notes", [])):
         d.note(40, y - ROW_GAP + 30 + i * 26, n, 14)
