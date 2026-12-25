@@ -63,3 +63,8 @@ ignore = ["S101", "S603", "S607", "S311", "B008", "B905", "S105", "S108", "S110"
 "scripts/**" = ["S"]
 "src/gpu_performance_lab/simulation/generator.py" = ["E501"]
 "scripts/draw_diagrams.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+ignore_missing_imports = true

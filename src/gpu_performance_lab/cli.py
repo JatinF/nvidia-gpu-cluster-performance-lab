@@ -88,7 +88,7 @@ def cmd_benchmark(a: argparse.Namespace) -> int:
             results = [inference.result_from_sweep("simulated", pts, EvidenceTier.SYNTHETIC,
                                                    {"engine": "simulated", "note": "latency model, not a GPU"})]
         else:
-            url = a.endpoint or inference.ENGINE_PRESETS[a.engine].get("default_url")
+            url = str(a.endpoint or inference.ENGINE_PRESETS[a.engine].get("default_url") or "")
             from .models import BenchmarkResult
             from .provenance import collect
 

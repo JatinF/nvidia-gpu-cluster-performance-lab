@@ -100,7 +100,7 @@ def parse_sacct(text: str) -> list[dict[str, Any]]:
     rows = []
     for ln in lines[1:]:
         vals = ln.split("|")
-        rec = dict(zip(header, vals))
+        rec: dict[str, Any] = dict(zip(header, vals))
         tres = rec.get("AllocTRES", "")
         m = re.search(r"gres/gpu(?::[\w-]+)?=(\d+)", tres)
         rec["alloc_gpus"] = int(m.group(1)) if m else 0

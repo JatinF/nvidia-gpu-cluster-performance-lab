@@ -7,6 +7,7 @@ numbers without saying so.
 
 from __future__ import annotations
 
+import builtins
 import json
 import os
 import sqlite3
@@ -77,7 +78,7 @@ class EvidenceStore:
         d["payload"] = json.loads(d["payload"])
         return d
 
-    def run(self, run_id: str) -> list[dict[str, Any]]:
+    def run(self, run_id: str) -> builtins.list[dict[str, Any]]:  # `list` is a method here
         with self._conn() as c:
             rows = c.execute("SELECT * FROM records WHERE run_id = ? ORDER BY id", (run_id,)).fetchall()
         return [{**dict(r), "payload": json.loads(r["payload"])} for r in rows]
